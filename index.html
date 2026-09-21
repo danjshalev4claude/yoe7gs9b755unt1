@@ -445,6 +445,7 @@ svg.fammap{display:block;width:100%;height:auto;}
 .fam-arc{fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.35;transition:opacity .25s,stroke-width .25s;}
 .fam-arc.on{opacity:1;stroke-width:3.4;}
 .fam-arc.refugee{stroke-dasharray:5 5;}
+.fam-arc.mystery{stroke-dasharray:3 6;opacity:.55;}
 .fam-end{opacity:.5;transition:opacity .25s;}
 .fam-end.on{opacity:1;}
 .fam-star{fill:var(--mid);stroke:var(--ink);stroke-width:1;}
@@ -676,6 +677,30 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
 .os-next:hover{background:var(--hi);color:#fff;}
 .os-next:active{transform:scale(.96);}
 
+/* ===== V2.5 — teleport links & the signpost voice ===== */
+/* one rule for her head: blue Fraunces = "this takes you somewhere" */
+a.xref{
+  font-family:"Fraunces",serif;font-weight:600;color:var(--hi);
+  text-decoration:none;border-bottom:2px solid rgba(31,92,138,.32);
+  cursor:pointer;transition:border-color .15s,color .15s;
+}
+a.xref:hover{color:#16466b;border-bottom-color:var(--hi);}
+a.xref::after{content:" \2197";font-size:.78em;opacity:.65;}
+.oc-links{
+  display:block;margin-top:10px;padding-top:9px;
+  border-top:1px dashed var(--rule);
+  font-size:14px;line-height:2.05;
+}
+.oc-links-label{
+  font-family:"Fraunces",serif;font-weight:600;font-size:12px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);
+  margin-right:6px;
+}
+.signpost{
+  font-family:"Fraunces",serif;font-weight:600;color:var(--hi);font-size:15px;
+}
+.svg-signpost:hover{text-decoration:underline;}
+
 </style>
 </head>
 <body>
@@ -777,8 +802,8 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
         the same story keeps happening in three acts — exclusion, inclusion, and holding the door
         for whoever comes next.</li>
       <li><a href="#ownstories"><b>Part 4 · Three Stories of Their Own.</b></a> Native nations,
-        African Americans, and the people the border crossed. Their stories don't fit the three-act
-        pattern — and this atlas doesn't squeeze them into it. They stand on their own ground, told
+        African Americans, and the people the border crossed. Their stories don't fit <a class="xref" data-go="sec:pattern">the three-act
+        pattern</a> — and this atlas doesn't squeeze them into it. They stand on their own ground, told
         in their own terms.</li>
       <li><a href="#family"><b>Part 5 · One Family, Then Yours.</b></a> Watch five real streams meet
         in one real girl — then plot your own family's streams on the same map.</li>
@@ -790,11 +815,11 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
     <p class="section-label">Part One &middot; The Map of Now</p>
     <h2 class="spread-title">Pick a place. Follow its stream.</h2>
     <p class="spread-intro">
-      Tap any country on the world map — or search for one — and watch its stream flow.
+      <span class="signpost">Tap any country on the world map — or search for one — and watch its stream flow.</span>
       The card tells the story; the map of America below it shows where that stream's people
       mostly live today. Five streams don't belong to any one country, so they have their own
       buttons. <b>Three of those five are the stories that don't fit the pattern</b> — you'll
-      meet them properly in Part 4.
+      meet them properly in <a class="xref" data-go="sec:ownstories">Three Stories of Their Own</a>.
     </p>
 
     <div class="toolbar map-toolbar">
@@ -833,8 +858,8 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
         <h3 class="story-title" id="oc-title">Tap a country up there &uarr;</h3>
         <p class="story-body" id="oc-body">
           Every place sends more than one stream, in different eras, for different reasons.
-          Tap somewhere your family is from, somewhere a World Cup team is from, anywhere —
-          then look below to see where that stream settled.
+          <span class="signpost">Tap somewhere your family is from, somewhere a World Cup team is from, anywhere —
+          then look below to see where that stream settled.</span>
         </p>
         <div class="oc-facets" id="oc-facets" style="display:none;"></div>
         <div class="story-nav" id="oc-nav" style="display:none;">
@@ -862,8 +887,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
     <p class="spread-intro">
       This line is the whole history of people in America, drawn to true scale.
       Everything you've ever heard called &ldquo;American history&rdquo; fits inside the thin
-      stripe at the far right edge. Tap the marks to read each stream's story — and see the
-      small map on the right for how the very first stream walked here.
+      stripe at the far right edge. Tap the marks to read each stream's story — <span class="signpost">and see the small map on the right for how the very first stream walked here.</span>
     </p>
     <div class="plate">
       <div class="plate-inner">
@@ -907,7 +931,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
         </div>
         <div class="rail-wrap" id="railwrap"></div>
         <div class="nativ-wrap">
-          <div class="nativ-head">The Nativism Track <span class="sub">— the red stripes mark the big waves of organized fear. Part 3 explains what nativism is and why it keeps returning.</span></div>
+          <div class="nativ-head">The Nativism Track <span class="sub">— the red stripes mark the big waves of organized fear. <a class="xref" data-go="sec:pattern">The Three-Act Story</a> explains what nativism is and why it keeps returning.</span></div>
           <div class="nativ-track" id="nativtrack"><div class="nativ-base"></div></div>
         </div>
         <div class="stream-legend" id="legend"></div>
@@ -996,12 +1020,12 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             <p>The Irish saw signs in shop windows: <b>&ldquo;No Irish Need Apply&rdquo;</b> — meaning
             <i>we won't even let you ask for this job.</i> Mobs burned Irish churches. Chinese workers
             built the hardest half of the country's first coast-to-coast railroad; when hard times came,
-            mobs burned their neighborhoods, and in 1882 Congress passed the <b>Chinese Exclusion Act</b> —
+            mobs burned their neighborhoods, and in 1882 Congress passed the <a class="xref" data-go="mark:1882"><b>Chinese Exclusion Act</b></a> —
             a law that banned people from one country, by name. It stayed law for sixty-one years.
             Universities kept secret lists to limit Jewish students. Landlords wrote rules against selling
             homes to Italians, Jews, Black families. And in 1942, the United States government took
             Japanese American families — citizens, born here — from their homes and locked them in camps
-            (Part 2, mark &#9326;, tells it plainly).</p>
+            (the timeline card <a class="xref" data-go="mark:1942">“1942: Japanese internment”</a> tells it plainly).</p>
             <p>Notice what all of these have in common: <b>none of it was about anything those people had
             done.</b> It was about what they looked like, how they prayed, or where they were born.
             That is exclusion's signature. Learn to spot it.</p>
@@ -1063,10 +1087,9 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             <p>A Chinese engineer who lands in America tonight will not face what the railroad workers
             faced — <b>because the railroad workers' great-grandchildren already fought all of that, and
             won, and the winning stayed won.</b> An Indian doctor arriving today walks through a door
-            that the Supreme Court told an earlier Indian, in 1923, would never open (the India card in
-            Part 1 tells his story). A Jewish family arriving from London in 1998 stepped onto ground
+            that the Supreme Court told an earlier Indian, in 1923, would never open (the <a class="xref" data-go="origin:india">India card on the Map of Now</a> tells his story). A Jewish family arriving from London in 1998 stepped onto ground
             that a century of American Jews had cleared — no quotas left, no signs, no fight required.
-            Part 5 shows you that exact family.</p>
+            <a class="xref" data-go="sec:family">The family maps</a> show you that exact family.</p>
             <p>And the arrivals of today, in their turn, will hold the ground for arrivals not yet born.
             That is the three-act story: pushed out, pushing in, holding the door. Once you know it,
             you'll see it running everywhere — at different acts for different streams, all at once.</p>
@@ -1096,7 +1119,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
         years, and a reborn Ku Klux Klan with millions of members marching against Black Americans,
         Catholics, and Jews at once. It rose in the 1930s against Mexican Americans — and even forced
         American citizens onto trains to Mexico. It rose after 2001 against Muslim Americans.
-        <b>The red stripes under the timeline in Part 2 mark every wave.</b></p>
+        <b><a class="xref" data-go="sec:nativtrack">The red stripes under the timeline mark every wave — tap them</a>.</b></p>
         <p>Tap those stripes and you'll notice two things. The fear always claims the newest people can
         never become <i>real</i> Americans. And the people it said that about are your neighbors,
         teachers, and teammates now. People can disagree honestly about a country's immigration laws —
@@ -1113,7 +1136,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
     <p class="section-label">Part Four &middot; Three Stories of Their Own</p>
     <h2 class="spread-title">The stories the pattern doesn't fit</h2>
     <p class="spread-intro">
-      The three-act story is true — but it is not everyone's story, and this atlas will not
+      <a class="xref" data-go="sec:pattern">The three-act story</a> is true — but it is not everyone's story, and this atlas will not
       pretend it is. Three great peoples came into this river by entirely different roads:
       one was here long before the river had a name, one was dragged in by force, and one
       never moved while the border moved across them. Their stories are not exceptions to
@@ -1134,7 +1157,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
 <div class="os-sect">
 <h4 class="os-h">The first fifteen thousand years</h4>
           <p class="os-body">
-            Part 2's long line is mostly <i>their</i> line — so what filled it? Everything a
+            <a class="xref" data-go="sec:timepart">The fifteen-thousand-year line</a> is mostly <i>their</i> line — so what filled it? Everything a
             world has. Hundreds of nations, speaking more languages than Europe has ever had.
             Farmers so patient and skilled they <b>invented corn</b>, breeding it out of a wild
             grass over generations — today it feeds the planet. Trade roads crossing the continent.
@@ -1153,7 +1176,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             and it took the land. The government signed more than three hundred treaties with Native
             nations — solemn promises, nation to nation — <b>and broke nearly every one.</b> In 1830
             Congress passed the Indian Removal Act, and the army marched whole nations off their
-            homelands at gunpoint. On the Cherokee march west — the <b>Trail of Tears</b> — somewhere
+            homelands at gunpoint. On the Cherokee march west — the <a class="xref" data-go="mark:1834"><b>Trail of Tears</b></a> — somewhere
             between four and eight thousand people died of cold, hunger, and disease, out of roughly
             sixteen thousand who were forced to walk it. Later, the government took Native children
             from their families and sent them to boarding schools whose stated purpose was to erase
@@ -1176,7 +1199,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             and told what had been done to them, until the country had to listen. Today five
             hundred seventy-four nations govern themselves — with courts, schools, and
             constitutions — on land they kept or won back. Ten million Americans and rising
-            carry Native ancestry. Tap <b>Native nations</b> on the Part 1 map: that map is not a
+            carry Native ancestry. Tap <a class="xref" data-go="special:native"><b>Native nations</b> on the Map of Now</a>: that map is not a
             memorial. It's a present-tense fact. <i>Still here</i> is the headline of this story —
             and they wrote it themselves.
           </p>
@@ -1212,7 +1235,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
           <p class="os-body">
             Slavery also stole something quieter, and this atlas feels it directly: <b>the records
             of home.</b> Traders wrote down cargo, not families — not the village, the nation, the
-            name. That is why, when you tap <b>African American</b> on the Part 1 map, the world map
+            name. That is why, when you tap <a class="xref" data-go="special:afam"><b>African American</b> on the Map of Now</a>, the world map
             can only glow a whole region of West and Central Africa instead of pointing anywhere
             exact. Most African American families cannot trace their stream to its source, the way
             most other American families can. The missing arrow on the map is not missing
@@ -1266,8 +1289,8 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             taken back. Southern states built <b>Jim Crow</b> — a wall of laws that stole the vote,
             the courts, the schools, and safety itself — and they held that wall up with terror:
             <b>lynching</b>, crowds killing Black people without any trial, thousands of times over
-            the decades, while the law looked away. (That is the word the Italy card sends you here
-            to learn. It was used against Italians and Chinese too. It was used against Black
+            the decades, while the law looked away. (It is the same word <a class="xref" data-go="origin:italy">the Italy card</a> uses.
+            It was used against Italians and Chinese too. It was used against Black
             Americans most of all.) Jim Crow held for nearly ninety years.
           </p>
 </div>
@@ -1275,12 +1298,11 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
 <h4 class="os-h">The trains</h4>
           <p class="os-body">
             So Black Southerners did what the excluded do: they moved. Between 1910 and 1970, <b>six million people</b>
-            boarded northbound trains out of the South — the <b>Great Migration</b>, one of the
+            boarded northbound trains out of the South — the <a class="xref" data-go="mark:1935"><b>Great Migration</b></a>, one of the
             greatest movements of people within any country in the recorded era. No ships, no
             border: an American migration, inside America, in search of the America that had been
             promised. They packed suitcases and fried chicken for the ride — the dining cars
-            wouldn't serve them — and got off in Chicago, Detroit, Harlem, Los Angeles. Tap
-            <b>African American</b> on the Part 1 map and you can see the arrows of it, and the belt
+            wouldn't serve them — and got off in Chicago, Detroit, Harlem, Los Angeles. Tap <a class="xref" data-go="special:afam"><b>African American</b> on the Map of Now</a> and you can see the arrows of it, and the belt
             of the South where the story began, and Atlanta — where, since 1990, the river has
             turned around and run home.
           </p>
@@ -1350,7 +1372,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             First, know who this story is about, because most people get it wrong. Mexican
             Americans mostly descend from <b>the first peoples of the Americas</b> — the Indigenous
             nations of Mexico and the Southwest, a different branch of the first peoples' story
-            than the US tribal nations of this part's first card. Three hundred years before 1848, Spain conquered
+            than the US tribal nations of <a class="xref" data-go="story:0">this part's first story</a>. Three hundred years before 1848, Spain conquered
             their ancestors: took the land, pushed out the old religions, and set the people to
             work on fields that now belonged to somebody else. Most Mexican American families carry
             both bloodlines, the conquered and the conqueror — but the deepest roots are Indigenous.
@@ -1401,7 +1423,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
             States won a war against Spain and took <b>Puerto Rico</b>; in 1917 a law made every
             Puerto Rican a US citizen. So the half-million Puerto Ricans who flew to New York in the
             1950s were not immigrants at all — they were citizens moving within America, the same
-            kind of journey as the Great Migration, with an ocean in the middle. <b>Hawai&#8216;i</b>
+            kind of journey as <a class="xref" data-go="mark:1935">the Great Migration</a>, with an ocean in the middle. <b>Hawai&#8216;i</b>
             was annexed the same year, 1898 — an island kingdom with its own queen, taken over by
             American planters and then by America. Queen Lili&#8216;uokalani protested to the end,
             in writing, to America's own government; Native Hawaiians have kept the kingdom's
@@ -1439,7 +1461,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
         <h3 class="story-title" id="fc-title">One family, five streams</h3>
         <p class="story-body" id="fc-body">
           Tap a name above the map. Every stream in this family is one you've already met in this
-          atlas — the Ellis Island wave, the doors that closed in 1938, the Mizrahi journeys, the
+          atlas — <a class="xref" data-go="mark:1900">the Ellis Island wave</a>, a Tennessee mystery, <a class="xref" data-go="mark:1939">the doors that closed in 1938</a>, <a class="xref" data-go="mark:1981">the Mizrahi journeys</a>, the
           held ground of 1998. They all meet at one point: a girl born in Manhattan.
         </p>
       </div>
@@ -1581,7 +1603,7 @@ svg.riverdiagram{display:block;width:100%;height:auto;background:var(--plate);bo
     <p>
       This atlas began with a question asked about a book: <i>How the Word Is Passed</i> by Clint
       Smith (the young readers' edition) — about how America remembers, and forgets, the history
-      of slavery. It is the natural companion to Part 4, read best the way this atlas is read:
+      of slavery. It is the natural companion to <a class="xref" data-go="sec:ownstories">Three Stories of Their Own</a>, read best the way this atlas is read:
       together, out loud, with time for questions.
     </p>
     <p class="sig">Made slowly, and together — like its companion, The Freedom Atlas.</p>
@@ -1622,7 +1644,7 @@ const DEEP = [
   { bp:[534,0], kind:"sliver", label:"Everything else", color:"var(--hi)",
     title:"Everything else happens in here",
     year:"the last ~500 years",
-    body:"When European ships arrived after 1492, the Americas were full of people — scholars estimate somewhere <b>between 40 and 100 million</b>. But the long separation now had a terrible cost. The newcomers carried diseases the first peoples' bodies had never met, and those diseases raced ahead of the ships and killed enormous numbers of people — in many places, most of the people. The newcomers also carried steel, guns, and horses: not because they were smarter, but because they were <b>connected</b> — plugged into thousands of years of inventions traded back and forth across Asia, Europe, and Africa, while the Americas had been cut off. That's a cause, not a mystery. Everything else this atlas tells — Jamestown (England's first lasting settlement here, 1607), slavery, the Revolution, Ellis Island, your own school — fits inside this one thin stripe. <b>The close view just below stretches it open.</b>",
+    body:"When European ships arrived after 1492, the Americas were full of people — scholars estimate somewhere <b>between 40 and 100 million</b>. But the long separation now had a terrible cost. The newcomers carried diseases the first peoples' bodies had never met, and those diseases raced ahead of the ships and killed enormous numbers of people — in many places, most of the people. The newcomers also carried steel, guns, and horses: not because they were smarter, but because they were <b>connected</b> — plugged into thousands of years of inventions traded back and forth across Asia, Europe, and Africa, while the Americas had been cut off. That's a cause, not a mystery. Everything else this atlas tells — Jamestown (England's first lasting settlement here, 1607), slavery, the Revolution, Ellis Island, your own school — fits inside this one thin stripe. <b><a class='xref' data-go='sec:close'>The close view just below</a> stretches it open.</b>",
     cx:"Native peoples were here at least 15,000 years before anyone else. All of what we call “American history” fits in the last 400." }
 ];
 
@@ -1727,37 +1749,37 @@ const EVENTS = [
   body:"Congress passed the Indian Removal Act, and the army forced the Cherokee, Muscogee, Choctaw, Chickasaw, and Seminole nations off their homelands in the Southeast and marched them to what is now Oklahoma. Of about 16,000 Cherokee, somewhere <b>between 4,000 and 8,000 died</b> on the road — historians still debate the toll, and this atlas gives the range rather than pretend to know. Removal wasn't one event; it was the pattern of the whole century as the frontier moved west: treaties made, treaties broken, land taken. Native nations survived it — they are here now, running their own tribal governments. But the taking was the point, and the taking worked.",
   cx:null },
 { tier:1, y:1847, thread:"arrive", yr:"1845–52", title:"The famine Irish — and the ugliest welcome yet",
-  body:"A plant disease killed Ireland's potato crop, and Britain, which ruled Ireland, let the catastrophe run. About a million people starved. Well over a million fled, a flood of them to America — look at the river swell. They arrived poor and Catholic in a country that was mostly Protestant, and the welcome was ugly: <b>“No Irish Need Apply”</b> signs in shop windows, mobs burning Catholic churches, a whole political party — the Know-Nothings, on the red track below — built on fearing them. Hold onto this story; it's the pattern's clearest first showing. The exclusion was real and vicious. And the Irish fought through it anyway — into unions, police forces, city halls, and eventually the White House.",
+  body:"A plant disease killed Ireland's potato crop, and Britain, which ruled Ireland, let the catastrophe run. About a million people starved. Well over a million fled, a flood of them to America — look at the river swell. They arrived poor and Catholic in a country that was mostly Protestant, and the welcome was ugly: <b>“No Irish Need Apply”</b> signs in shop windows, mobs burning Catholic churches, a whole political party — the Know-Nothings, on <a class='xref' data-go='sec:nativtrack'>the Nativism Track below</a> — built on fearing them. Hold onto this story; it's the pattern's clearest first showing. The exclusion was real and vicious. And the Irish fought through it anyway — into unions, police forces, city halls, and eventually the White House.",
   cx:null },
 { tier:1, y:1848, thread:"law", yr:"1846–48", title:"The border crosses the people",
   body:"The United States invaded Mexico and took nearly half its land — everything that is now California, Nevada, Utah, and much of Arizona, New Mexico, and Colorado. About 100,000 Mexicans were living there. They didn't move an inch, but one morning they woke up in a different country. Their descendants are Americans whose story begins differently from everyone else's in this atlas: <b>they didn't cross the border — the border crossed them.</b> Remember this whenever anyone talks about Mexican Americans as newcomers: in the Southwest, some families are older than the United States' presence there.",
   cx:null },
 { tier:2, y:1849, thread:"arrive", yr:"1849", title:"Gold — and the first stream from Asia",
-  body:"Gold was found in newly-taken California, and people rushed in from everywhere on earth — including the first big migration from China: young men who mined, cooked, farmed, and later built the western half of the transcontinental railroad. Follow the causes like dominoes: the 1848 conquest made California American &rarr; gold made it a magnet &rarr; the magnet pulled a Chinese stream across the Pacific &rarr; and when the boom soured, the backlash against that stream became something new and terrible — see 1882.",
+  body:"Gold was found in newly-taken California, and people rushed in from everywhere on earth — including the first big migration from China: young men who mined, cooked, farmed, and later built the western half of the transcontinental railroad. Follow the causes like dominoes: the 1848 conquest made California American &rarr; gold made it a magnet &rarr; the magnet pulled a Chinese stream across the Pacific &rarr; and when the boom soured, the backlash against that stream became something new and terrible — and what it became has its own card: <a class='xref' data-go='mark:1882'>“the Chinese Exclusion Act”</a>.",
   cx:null },
 { tier:1, y:1863, thread:"law", yr:"1861–65", title:"The Civil War: the country breaks over slavery",
   body:"The states whose wealth ran on slavery tried to leave the country in order to keep it forever. The war that followed killed more than 600,000 Americans — the deadliest war in the country's history — and ended with slavery abolished. <b>Four million people became free.</b> In a way, they became the country's newest arrivals, though their families had been here for two centuries: for the first time, America had to decide whether to actually include them. For about ten years — Reconstruction — it honestly tried. Schools, votes, Black congressmen. Then it stopped. The next mark is the stopping.",
   cx:null },
 { tier:1, y:1877, thread:"law", yr:"1877", title:"Jim Crow: the promise is taken back",
-  body:"The federal government pulled its soldiers out of the South, and white Southern governments took back nearly everything Black Southerners had just won — the vote, fair courts, fair pay, safety itself. The system was called Jim Crow, and it lasted nearly ninety years. Understand this mark and you understand a later one: Jim Crow is <b>the cause</b> whose effect is the Great Migration — six million people don't leave home because things are fine. When you reach mark &#9325; up ahead, this is why.",
+  body:"The federal government pulled its soldiers out of the South, and white Southern governments took back nearly everything Black Southerners had just won — the vote, fair courts, fair pay, safety itself. The system was called Jim Crow, and it lasted nearly ninety years. Understand this mark and you understand a later one: Jim Crow is <b>the cause</b> whose effect is the Great Migration — six million people don't leave home because things are fine. When you reach <a class='xref' data-go='mark:1935'>“the Great Migration”</a> up ahead, this is why.",
   cx:null },
 { tier:1, y:1882, thread:"nativ", yr:"1882", title:"The Chinese Exclusion Act: hate becomes federal law",
   body:"Chinese workers had come for gold and built the railroads. When hard times came, politicians found it easier to blame them than to fix anything. The violence came first: a mob lynched eighteen Chinese men in Los Angeles in 1871; towns across the West burned their Chinatowns and drove their Chinese neighbors out at gunpoint. Then Congress made the hate official: the Chinese Exclusion Act, <b>the first federal law ever to ban immigrants because of their ethnicity</b>. It stayed law for sixty-one years. Now jump forward: a Chinese engineer who arrives in America today faces almost none of that. Not because the country simply improved with time — but because <b>generations of Chinese Americans fought it</b>, in courts, in Congress, in daily life, until it fell. Fights like that are how the pattern turns.",
   cx:null },
 { tier:1, y:1900, thread:"arrive", yr:"1880–1924", title:"The great wave: Ellis Island",
-  body:"The biggest wave the country had ever seen — look at the golden tower in the chart: more than twenty million people in about forty years, most of them landing at Ellis Island, the arrival station on an islet in New York Harbor where the ships unloaded and the lines began. They were now mostly from Southern and Eastern Europe. Italians escaping brutal poverty. Poles, Greeks, Hungarians. And Jews fleeing the Russian Empire's Pale of Settlement — the region where the law penned Jews in and armed mobs, called pogroms, attacked their towns while police watched. The welcome followed the pattern you now know: Italians were called not-quite-white; universities set secret quotas to keep Jews out; neighborhoods wrote rules against selling homes to either. And the newcomers did what the Irish had done — worked, organized, built unions and schools and whole city blocks, and made the country theirs. <b>This stream carries the beginnings of millions of American families</b> — including one this atlas introduces you to properly in Part 5.",
+  body:"The biggest wave the country had ever seen — look at the golden tower in the chart: more than twenty million people in about forty years, most of them landing at Ellis Island, the arrival station on an islet in New York Harbor where the ships unloaded and the lines began. They were now mostly from Southern and Eastern Europe. Italians escaping brutal poverty. Poles, Greeks, Hungarians. And Jews fleeing the Russian Empire's Pale of Settlement — the region where the law penned Jews in and armed mobs, called pogroms, attacked their towns while police watched. The welcome followed the pattern you now know: Italians were called not-quite-white; universities set secret quotas to keep Jews out; neighborhoods wrote rules against selling homes to either. And the newcomers did what the Irish had done — worked, organized, built unions and schools and whole city blocks, and made the country theirs. <b>This stream carries the beginnings of millions of American families</b> — including one this atlas introduces you to properly in <a class='xref' data-go='sec:family'>the family maps</a>.",
   cx:null },
 { tier:2, y:1898, thread:"law", yr:"1898", title:"Another way the flag crosses people",
   body:"The United States beat Spain in a short war and took Puerto Rico, Guam, and the Philippines — and annexed Hawai‘i the same year. In 1917, Puerto Ricans were made U.S. citizens. That means a family moving from San Juan to New York isn't immigrating at all — they're citizens, moving inside their own country. Annexation again, a different variant each time: Mexico 1848, Puerto Rico and Hawai‘i 1898. <b>Not everyone joined the river by traveling to it. Sometimes the river was moved to them.</b>",
   cx:null },
 { tier:2, y:1916, thread:"law", yr:"1914–18", title:"World War I pinches the stream",
-  body:"War closed the Atlantic — watch the river narrow suddenly. And notice what that pinch caused inside the country: Northern factories that had always hired fresh-off-the-boat Europeans suddenly had empty places, and began hiring Black Southerners instead. <b>The war didn't just slow one migration; it accelerated another.</b> The Great Migration picked up speed here — cause and effect flowing through the same pipe.",
+  body:"War closed the Atlantic — watch the river narrow suddenly. And notice what that pinch caused inside the country: Northern factories that had always hired fresh-off-the-boat Europeans suddenly had empty places, and began hiring Black Southerners instead. <b>The war didn't just slow one migration; it accelerated another.</b> <a class='xref' data-go='mark:1935'>The Great Migration</a> picked up speed here — cause and effect flowing through the same pipe.",
   cx:null },
 { tier:1, y:1935, thread:"inside", yr:"1910–70", title:"The Great Migration: six million, no border crossed",
-  body:"Six million Black Americans left the Jim Crow South for cities in the North and West — one of the greatest movements of people within any country in the recorded era — and it never crossed a border. You already know its cause (mark &#9321;, 1877): the South had taken the vote, fair courts, and safety. The North had factory jobs, especially when the world wars pinched off the streams from Europe. So families boarded trains in Mississippi and Georgia and got off in Chicago, Detroit, Harlem, Oakland — and built neighborhoods, churches, businesses, political power, and the music (blues, jazz, gospel, and everything they became) that the whole world now thinks of as American culture. <b>An arrival story with no ship in it.</b>",
+  body:"Six million Black Americans left the Jim Crow South for cities in the North and West — one of the greatest movements of people within any country in the recorded era — and it never crossed a border. You already know its cause (<a class='xref' data-go='mark:1877'>“Jim Crow begins, 1877”</a>): the South had taken the vote, fair courts, and safety. The North had factory jobs, especially when the world wars pinched off the streams from Europe. So families boarded trains in Mississippi and Georgia and got off in Chicago, Detroit, Harlem, Oakland — and built neighborhoods, churches, businesses, political power, and the music (blues, jazz, gospel, and everything they became) that the whole world now thinks of as American culture. <b>An arrival story with no ship in it.</b>",
   cx:null },
 { tier:1, y:1924, thread:"nativ", yr:"1924", title:"The gate nearly closes: the National Origins quotas",
-  body:"The nativists finally won big. Congress set tiny quotas — strict caps: this many from your country per year, everyone else refused — sorted by “national origin,” <b>designed on purpose</b> to shut out Italians, Poles, and Jews — and to bar Asians almost completely. Watch the bars after this mark: they shrink to almost nothing, and stay that way for forty-one years. One more thing about this law, and it's a heavy one: its timing. A decade later, Jewish families would be desperately trying to escape Nazi Germany — and this quota wall is what they would hit. The next diamond tells that story honestly.",
+  body:"The nativists finally won big. Congress set tiny quotas — strict caps: this many from your country per year, everyone else refused — sorted by “national origin,” <b>designed on purpose</b> to shut out Italians, Poles, and Jews — and to bar Asians almost completely. Watch the bars after this mark: they shrink to almost nothing, and stay that way for forty-one years. One more thing about this law, and it's a heavy one: its timing. A decade later, Jewish families would be desperately trying to escape Nazi Germany — and this quota wall is what they would hit. <a class='xref' data-go='mark:1939'>“Refuge denied, 1938–41”</a> tells that story honestly.",
   cx:null },
 { tier:2, y:1939, thread:"nativ", yr:"1938–41", title:"Refuge denied: the doors stay shut",
   body:"As Nazi Germany turned on its Jews, families applied desperately to come to America — and mostly could not, because of the 1924 quotas and officials who enforced them coldly. In 1939 a ship called the <i>St. Louis</i>, carrying over 900 Jewish refugees, came close enough to see Miami's lights — and America turned it away. It sailed back to Europe, where hundreds of its passengers were later murdered in the Holocaust. Britain, in one specific way, did better: the <b>Kindertransport</b> carried about 10,000 Jewish children to safety in the UK. America had no program like it. This is the hardest truth in this atlas about the “golden door”: <b>in the years it mattered most, the door mostly stayed shut.</b> A country's story has to include the times it failed its own promise.",
@@ -1775,7 +1797,7 @@ const EVENTS = [
   body:"When the Vietnam War ended in 1975, about 130,000 refugees fled in the first wave, and hundreds of thousands more followed — many escaping in small, overloaded boats onto the open sea. A great number settled in Orange County, California, where <b>Little Saigon</b> became the largest Vietnamese community anywhere outside Vietnam. New stream, familiar arc: suspicion and struggle first, then — through work, school, shops, churches and temples, citizenship, time — belonging. The pattern you've watched since the Irish, running again in living memory.",
   cx:null },
 { tier:1, y:1981, thread:"arrive", yr:"1979 onward", title:"The Iranian Jews: an old community finds a new city",
-  body:"In 1979, revolution made Iran unlivable for its Jews — one of the oldest Jewish communities on earth, older than most countries. Roughly 60,000 to 80,000 left. Here's the context most people never learn: this was the <b>final chapter</b> of something much bigger. Between 1948 and 1979, Jewish life ended across almost the entire Middle East — Iraq, Egypt, Yemen, Morocco, Tunisia, and at last Iran — communities thousands of years old, closing one by one. The Iranian Jewish stream flowed overwhelmingly to one place: west Los Angeles, now nicknamed <b>“Tehrangeles,”</b> the center of Iranian Jewish life in America. And a note for this atlas in particular: not all American Jews are the Ellis Island kind. This stream is Mizrahi — Middle Eastern Jewish — and it runs straight into the family section at the end of this atlas.",
+  body:"In 1979, revolution made Iran unlivable for its Jews — one of the oldest Jewish communities on earth, older than most countries. Roughly 60,000 to 80,000 left. Here's the context most people never learn: this was the <b>final chapter</b> of something much bigger. Between 1948 and 1979, Jewish life ended across almost the entire Middle East — Iraq, Egypt, Yemen, Morocco, Tunisia, and at last Iran — communities thousands of years old, closing one by one. The Iranian Jewish stream flowed overwhelmingly to one place: west Los Angeles, now nicknamed <b>“Tehrangeles,”</b> the center of Iranian Jewish life in America. And a note for this atlas in particular: not all American Jews are the Ellis Island kind. This stream is Mizrahi — Middle Eastern Jewish — and it runs straight into <a class='xref' data-go='sec:family'>the family section at the end of this atlas</a>.",
   cx:null },
 { tier:2, y:1975, thread:"arrive", yr:"1959–90s", title:"Cold War refugees, wave after wave",
   body:"For forty years, refugees kept arriving from countries that had turned communist: Cubans after 1959, gathering in Miami; Soviet Jews through the 1970s–90s, many settling in Brooklyn; Southeast Asians after 1975. Whom America let in during these years was shaped by Cold War politics — refugees from communist countries found the door open far more often than others did. Even mercy had a geopolitical shape.",
@@ -1791,13 +1813,13 @@ const NATIV = [
   body:"A whole political party built on fearing Irish Catholic immigrants — its members were told to say they “knew nothing” when asked about it. For a few years it won mayors, governors, dozens of congressmen. Then it collapsed. The Irish stayed, and became Americans so thoroughly that the fear looks absurd now. <b>Watch that move happen again and again on this track:</b> the targets become ordinary Americans; the fear survives and finds new targets.",
   cx:null },
 { y:[1870,1882], yr:"1870s–82", title:"“The Chinese Must Go”",
-  body:"In the West, politicians built careers on a slogan — “The Chinese must go!” — and mobs put it into practice with arson, expulsions, and murder. This surge is the one that broke through into federal law: the Chinese Exclusion Act of 1882, the first time the United States banned a people by name. The fear had learned to write legislation.",
+  body:"In the West, politicians built careers on a slogan — “The Chinese must go!” — and mobs put it into practice with arson, expulsions, and murder. This surge is the one that broke through into federal law: <a class='xref' data-go='mark:1882'>the Chinese Exclusion Act of 1882</a>, the first time the United States banned a people by name. The fear had learned to write legislation.",
   cx:null },
 { y:[1915,1927], yr:"1920s", title:"The biggest surge: quotas and the second Klan",
-  body:"The largest nativist wave in American history. It produced the 1924 National Origins quotas — the law that choked the river for forty-one years — and it revived the Ku Klux Klan, which at its 1920s peak claimed millions of members and marched openly down Pennsylvania Avenue. This Klan aimed its hatred not only at Black Americans but at Catholics and Jews — at the Ellis Island wave and the Great Migration at once. Respectable people joined it. That's worth sitting with: <b>nativism at full strength doesn't look like a fringe. It looks like the majority.</b>",
+  body:"The largest nativist wave in American history. It produced the 1924 National Origins quotas — the law that choked the river for forty-one years — and it revived the Ku Klux Klan, which at its 1920s peak claimed millions of members and marched openly down Pennsylvania Avenue. This Klan aimed its hatred not only at Black Americans but at Catholics and Jews — at <a class='xref' data-go='mark:1900'>the Ellis Island wave</a> and <a class='xref' data-go='mark:1935'>the Great Migration</a> at once. Respectable people joined it. That's worth sitting with: <b>nativism at full strength doesn't look like a fringe. It looks like the majority.</b>",
   cx:null },
 { y:[1929,1941], yr:"1930s–41", title:"Depression scapegoats and “America First”",
-  body:"When the economy collapsed, the fear turned on Mexican Americans: governments — city, state, and federal — pushed hundreds of thousands of people onto trains to Mexico — by some estimates a million or more, <b>many of them U.S.-born citizens</b> — in what was politely called “repatriation.” And as war approached in Europe, the America First Committee campaigned to keep the country out of it; its most famous spokesman, Charles Lindbergh, publicly blamed Jewish Americans for pushing the country toward war. The doors stayed shut while the need to open them grew desperate — you've read where that led (see the 1938–41 diamond above).",
+  body:"When the economy collapsed, the fear turned on Mexican Americans: governments — city, state, and federal — pushed hundreds of thousands of people onto trains to Mexico — by some estimates a million or more, <b>many of them U.S.-born citizens</b> — in what was politely called “repatriation.” And as war approached in Europe, the America First Committee campaigned to keep the country out of it; its most famous spokesman, Charles Lindbergh, publicly blamed Jewish Americans for pushing the country toward war. The doors stayed shut while the need to open them grew desperate — and <a class='xref' data-go='mark:1939'>“refuge denied, 1938–41”</a> is where that led.",
   cx:null },
 { y:[2010,2026], yr:"today", title:"The argument you will hear yourself",
   body:"Immigration is argued about loudly right now — how many people, from where, on what terms. This atlas takes no side in that argument: people can disagree in good faith about a country's laws, and every country decides. But this track gives you something better than a side. <b>When you hear someone say the newcomers are dangerous, or dirty, or can never become real Americans — you now recognize that sentence.</b> You've seen it on this track five times, aimed at the Irish, the Chinese, the Italians and Jews, the Mexicans, the Vietnamese. The people it was aimed at are your neighbors and classmates now. That's not a prediction about today's argument. It's just the pattern — and now it's yours to notice.",
@@ -1858,11 +1880,11 @@ const REGION_DEF = {
   eurE:{ cat:"see", eras:["mostly 1880–1924","again after 1989"],
     w:{NY:4,IL:4,PA:4,NJ:3,OH:3,MI:3,CT:2,CA:2},
     dots:[[-74.0,40.71,"New York"],[-87.63,41.88,"Chicago"],[-79.99,40.44,"Pittsburgh — the mill towns"]],
-    line:"mostly part of the great Ellis Island wave (Part 2 tells that story) — mills, mines, and city parishes. A newer wave followed after 1989, when the Soviet grip on Eastern Europe — the “Iron Curtain” — finally broke." },
+    line:"mostly part of the great Ellis Island wave (<a class='xref' data-go='mark:1900'>“the Ellis Island wave”</a> tells that story) — mills, mines, and city parishes. A newer wave followed after 1989, when the Soviet grip on Eastern Europe — the “Iron Curtain” — finally broke." },
   mena:{ cat:"afme", eras:["mostly after 1965"],
     w:{MI:4,CA:4,NY:3,NJ:3,TX:3,IL:2,VA:2},
     dots:[[-83.18,42.32,"Dearborn — the Arab American capital"],[-118.24,34.05,"Los Angeles"]],
-    line:"mostly part of the river's newest chapter, after the gate reopened in 1965 (Part 2 explains the gate)." },
+    line:"mostly part of the river's newest chapter, after the gate reopened in 1965 (<a class='xref' data-go='mark:1965'>“1965: the gate reopens”</a> explains the gate)." },
   afr:{ cat:"afme", eras:["mostly after 1990"],
     w:{TX:4,MD:4,NY:4,MN:3,NJ:3,GA:3,VA:3,MA:2,WA:2},
     dots:[[-95.37,29.76,"Houston"],[-77.04,38.91,"the Washington DC area"],[-93.27,44.98,"Minneapolis"]],
@@ -1941,12 +1963,12 @@ const ORIGINS = {
   w:{UT:4,ME:4,VT:3,NH:3,ID:3,MA:2,CT:2,NC:2,TN:2,KY:2,WV:2,OR:2,CA:2,NY:2},
   dots:[[-71.06,42.36,"Boston — where the Puritans landed"],[-111.89,40.76,"Salt Lake City — the 1850s English Mormons"],[-83.92,35.96,"Appalachia — Scots-Irish country"]],
   card:"Here is the atlas's biggest rule, hiding in one country: <b>no place sends just one stream.</b> Britain sent at least six — in different centuries, for completely different reasons. This stream is so old and so wide that it became invisible. It is the map's quiet background.",
-  more:"Count the British streams. In the 1630s, <b>Puritans</b> — families who believed England's church was wrong and wanted to build their own strict, holy towns — sailed to Massachusetts. In the 1600s and 1700s, tens of thousands of poor young people came as <b>indentured servants</b>: they signed away seven years of hard work to pay for the voyage. In the 1700s, Scots-Irish families headed for the hills (they get their own story — tap Ireland). After the Revolution, some Americans who had stayed loyal to the King fled <i>out</i> — a stream in reverse. In the 1800s came factory workers and miners. And streams still arrive today, quietly, from London and Manchester and Edinburgh — students, engineers, and one dad you'll meet in Part 5. In Appalachia, the old British and Scots-Irish families have been American so long that when the census asks their ancestry, many just write one word: <b>“American.”</b>",
+  more:"Count the British streams. In the 1630s, <b>Puritans</b> — families who believed England's church was wrong and wanted to build their own strict, holy towns — sailed to Massachusetts. In the 1600s and 1700s, tens of thousands of poor young people came as <b>indentured servants</b>: they signed away seven years of hard work to pay for the voyage. In the 1700s, Scots-Irish families headed for the hills (they get their own story — tap <a class='xref' data-go='origin:ireland'>Ireland</a>). After the Revolution, some Americans who had stayed loyal to the King fled <i>out</i> — a stream in reverse. In the 1800s came factory workers and miners. And streams still arrive today, quietly, from London and Manchester and Edinburgh — students, engineers, and one dad you'll meet in <a class='xref' data-go='sec:family'>the family maps</a>. In Appalachia, the old British and Scots-Irish families have been American so long that when the census asks their ancestry, many just write one word: <b>“American.”</b>",
   facets:{ left:"Different reasons in different centuries: faith, poverty, land, work, adventure.",
     met:"The first streams met no gate at all — they <i>were</i> the gate everyone after them had to pass.",
     pushed:"They didn't have to. Being English-speaking and Protestant was the ground floor everyone else climbed toward.",
-    ground:"In a sense, everyone — theirs was the ground. Part 3 explains why that mattered." },
-  x:"Meet them in Part 2 at Jamestown (mark ①) and the Scots-Irish wave (mark ④)." },
+    ground:"In a sense, everyone — theirs was the ground. <a class='xref' data-go='sec:pattern'>The Three-Act Story</a> explains why that mattered." },
+  x:'Meet them at <a class="xref" data-go="mark:1607">“Jamestown, 1607”</a> and <a class="xref" data-go="mark:1746">“the Scots-Irish wave”</a>' },
 
 ireland:{ name:"Ireland", cat:"brit",
   pop:"About 30 million Americans claim Irish roots — one person in ten.",
@@ -1954,12 +1976,12 @@ ireland:{ name:"Ireland", cat:"brit",
   w:{MA:5,NH:4,RI:4,CT:4,NY:4,NJ:4,PA:4,IL:3,DE:3,MT:3,OH:2,MO:2},
   dots:[[-71.06,42.36,"Boston — the most Irish big city in America"],[-74.0,40.71,"New York"],[-87.63,41.88,"Chicago"],[-112.54,46.0,"Butte, Montana — Irish copper country"]],
   card:"In the 1840s a plant disease killed Ireland's potatoes — the food poor families lived on. About a million people starved. More than a million fled to America. Shop windows here said <b>“No Irish Need Apply.”</b> The Irish came anyway, and won their place. A hundred years later, an Irish Catholic was President.",
-  more:"Ireland was ruled by Britain, and when the potato crop died, Britain let the disaster run its course. That is why the hunger became a catastrophe. The families who escaped to America arrived poor, exhausted, and Catholic — in a country that was mostly Protestant and did not want them. Bosses hung <b>“No Irish Need Apply”</b> signs in their windows. Mobs burned Catholic churches. A whole political party — the Know-Nothings, on the Nativism Track in Part 2 — was built on fearing them. So how did the Irish win? Organization. They filled police forces and fire brigades. They built unions — workers joining together so a boss can't mistreat them one at a time. They won city elections, then state elections. In 1960, John F. Kennedy — great-grandson of Famine refugees — was elected President of the United States. Today one American in ten claims Irish roots, and on St. Patrick's Day, the whole country wears green. That is the full journey: from “No Irish Need Apply” to <i>everybody wants to be Irish for a day.</i>",
+  more:"Ireland was ruled by Britain, and when the potato crop died, Britain let the disaster run its course. That is why the hunger became a catastrophe. The families who escaped to America arrived poor, exhausted, and Catholic — in a country that was mostly Protestant and did not want them. Bosses hung <b>“No Irish Need Apply”</b> signs in their windows. Mobs burned Catholic churches. A whole political party — the Know-Nothings, on <a class='xref' data-go='sec:nativtrack'>the Nativism Track</a> — was built on fearing them. So how did the Irish win? Organization. They filled police forces and fire brigades. They built unions — workers joining together so a boss can't mistreat them one at a time. They won city elections, then state elections. In 1960, John F. Kennedy — great-grandson of Famine refugees — was elected President of the United States. Today one American in ten claims Irish roots, and on St. Patrick's Day, the whole country wears green. That is the full journey: from “No Irish Need Apply” to <i>everybody wants to be Irish for a day.</i>",
   facets:{ left:"Hunger. The potato failed, Britain let Ireland starve, and staying meant dying.",
     met:"“No Irish Need Apply.” Burned churches. A political party built on fearing them.",
     pushed:"Police forces, fire brigades, unions, city hall — then the White House in 1960.",
     ground:"Every later Catholic stream — Italian, Polish, Mexican — found a church and a ladder the Irish had already built." },
-  x:"Meet them in Part 2 at mark ⑦, and on the Nativism Track (the red stripe)." },
+  x:'Meet them at <a class="xref" data-go="mark:1847">“the famine Irish”</a>, and on <a class="xref" data-go="sec:nativtrack">the Nativism Track</a>' },
 
 germany:{ name:"Germany", cat:"nwe",
   pop:"About 40 million Americans — the biggest single ancestry on the map.",
@@ -1972,20 +1994,20 @@ germany:{ name:"Germany", cat:"nwe",
     met:"Mostly welcome — until World War I turned their language into an enemy sound.",
     pushed:"They built the farm belt, then blended in: Schmidt to Smith, Müller to Miller.",
     ground:"The Midwest itself — the towns, farms, and schools later streams moved into." },
-  x:"See their giant bars in Part 2, the 1850s–1880s." },
+  x:'<a class="xref" data-go="sec:close">their giant bars, 1850s–1880s</a>' },
 
 italy:{ name:"Italy", cat:"see",
   pop:"About 16 million Americans.",
   eras:["the Ellis Island flood 1880–1924","a second wave after 1945"],
   w:{NY:5,NJ:5,CT:5,RI:5,MA:4,PA:4,FL:3,CA:3,IL:3,LA:2},
   dots:[[-73.89,40.85,"Arthur Avenue, the Bronx"],[-71.41,41.82,"Providence — Federal Hill"],[-75.16,39.95,"South Philadelphia"],[-90.07,29.95,"New Orleans — the 1891 lynchings"]],
-  card:"Four million Italians came through Ellis Island — the golden tower in Part 2's chart is largely them. America called them not-quite-white and penned them into crowded blocks. In 1891, a New Orleans mob murdered eleven Italian men. Today? The whole country argues about whose grandmother's Sunday sauce is best. <b>That's what winning looks like, three generations later.</b>",
-  more:"Southern Italy in the 1880s was one of the poorest places in Europe — farm families working land they could never own. So they left, four million of them, mostly young men who sent money home, then sent for wives and mothers and brothers. In America they met the pattern at full strength. Newspapers called them dangerous. Landlords packed them into tenements — apartment buildings where whole families shared one room. And in New Orleans in 1891, after a police chief was murdered and a jury refused to convict the accused, a mob dragged eleven Italian men from jail and killed them. It was one of the largest lynchings in American history — a lynching is when a crowd kills someone without any trial, and Part 4 tells you more about that word. The Italians answered the way excluded streams do: work, unions, family, food. Their kids became cops and mayors; their grandkids became senators and Supreme Court justices. And their cooking conquered the country so completely that pizza is now more American than apple pie. When exclusion fades, it fades so hard that people forget it was ever there. This card is here so nobody forgets.",
+  card:"Four million Italians came through Ellis Island — the golden tower in <a class='xref' data-go='sec:close'>the close view's chart</a> is largely them. America called them not-quite-white and penned them into crowded blocks. In 1891, a New Orleans mob murdered eleven Italian men. Today? The whole country argues about whose grandmother's Sunday sauce is best. <b>That's what winning looks like, three generations later.</b>",
+  more:"Southern Italy in the 1880s was one of the poorest places in Europe — farm families working land they could never own. So they left, four million of them, mostly young men who sent money home, then sent for wives and mothers and brothers. In America they met the pattern at full strength. Newspapers called them dangerous. Landlords packed them into tenements — apartment buildings where whole families shared one room. And in New Orleans in 1891, after a police chief was murdered and a jury refused to convict the accused, a mob dragged eleven Italian men from jail and killed them. It was one of the largest lynchings in American history — a lynching is when a crowd kills someone without any trial, and <a class='xref' data-go='story:1:The wall'>the forced stream’s story</a> tells you more about that word. The Italians answered the way excluded streams do: work, unions, family, food. Their kids became cops and mayors; their grandkids became senators and Supreme Court justices. And their cooking conquered the country so completely that pizza is now more American than apple pie. When exclusion fades, it fades so hard that people forget it was ever there. This card is here so nobody forgets.",
   facets:{ left:"Crushing poverty in southern Italy — work without land, hunger without end.",
     met:"“Not quite white.” Tenement blocks. In New Orleans, one of the largest lynchings in American history.",
     pushed:"Unions, parishes, city halls — and food that conquered the country.",
     ground:"Every Italian American today — and every later stream that moved into the neighborhoods they built." },
-  x:"Meet them in Part 2 at the Ellis Island wave (mark ⑫)." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a>' },
 
 poland:{ name:"Poland", cat:"see",
   pop:"About 8½ million Americans.",
@@ -1998,20 +2020,20 @@ poland:{ name:"Poland", cat:"see",
     met:"The hardest, most dangerous work in the mills — and the same not-quite-welcome as the rest of the Ellis wave.",
     pushed:"Parish by parish, union by union — a Polish world one block wide, then a place in the American one.",
     ground:"Chicago's Polish institutions still anchor new arrivals from Poland today." },
-  x:"Meet them in Part 2 at the Ellis Island wave (mark ⑫)." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a>' },
 
 ukraine:{ name:"Ukraine", cat:"see",
   pop:"About a million Ukrainian Americans — plus millions of Jewish Americans whose families left the same land.",
   eras:["1880–1924 (two streams at once)","after 1945","a new wave since 2022"],
   w:{PA:4,NY:4,NJ:3,IL:3,OH:3,ND:3,WA:2,CA:2},
   dots:[[-73.99,40.73,"the East Village — “Little Ukraine”"],[-79.99,40.44,"Pittsburgh — the mill towns"],[-100.78,47.5,"North Dakota — prairie wheat farms"]],
-  card:"Two very different streams left this one land, on the same ships. <b>Jewish families</b> fleeing violence — Part 5's family is in that stream. And <b>Ukrainian farm families</b> heading for Dakota wheat and Pittsburgh steel. Same ports, same years, different stories. A country tells you where a stream began — never which stream it was.",
-  more:"In the 1880s this land sat inside the Russian Empire. For its Jewish families, it was the heart of the Pale of Settlement — the region where the Empire's laws forced Jews to live, and where mobs attacked Jewish towns while police looked away (those attacks were called <b>pogroms</b>, a word you'll meet again). For its Ukrainian farm families, it was rich black soil that could never be theirs — the Empire and its landlords owned it. Both groups boarded the same ships. The Jewish stream filled the Lower East Side of New York; the Ukrainian stream split between Pennsylvania's mills and the northern prairie, where Dakota wheat country reminded them of home. Later chapters kept coming: refugees after World War II, and — since 2022, when Russia invaded Ukraine — the newest wartime stream. The river never stops. If you want to follow the Jewish branch of this story, tap <b>The Jewish streams</b> button above; if you want to see where one particular family from this land ended up, go to Part 5.",
+  card:"Two very different streams left this one land, on the same ships. <b>Jewish families</b> fleeing violence — the family in <a class='xref' data-go='sec:family'>the family maps</a> is in that stream. And <b>Ukrainian farm families</b> heading for Dakota wheat and Pittsburgh steel. Same ports, same years, different stories. A country tells you where a stream began — never which stream it was.",
+  more:"In the 1880s this land sat inside the Russian Empire. For its Jewish families, it was the heart of the Pale of Settlement — the region where the Empire's laws forced Jews to live, and where mobs attacked Jewish towns while police looked away (those attacks were called <b>pogroms</b>, a word you'll meet again). For its Ukrainian farm families, it was rich black soil that could never be theirs — the Empire and its landlords owned it. Both groups boarded the same ships. The Jewish stream filled the Lower East Side of New York; the Ukrainian stream split between Pennsylvania's mills and the northern prairie, where Dakota wheat country reminded them of home. Later chapters kept coming: refugees after World War II, and — since 2022, when Russia invaded Ukraine — the newest wartime stream. The river never stops. If you want to follow the Jewish branch of this story, tap <a class='xref' data-go='special:jewish'><b>The Jewish streams</b> button</a>; if you want to see where one particular family from this land ended up, go to <a class='xref' data-go='sec:family'>the family maps</a>.",
   facets:{ left:"For Jews: pogroms and penned-in poverty. For Ukrainians: soil they could never own.",
     met:"Tenements for one stream; mills and prairie winters for the other.",
     pushed:"Each built its own world — synagogues and parishes, unions and farm co-ops.",
     ground:"Both streams' descendants — and the newest arrivals since 2022, who found communities waiting." },
-  x:"Part 2, mark ⑫ — and Part 5, where this stream becomes personal." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a> · <a class="xref" data-go="sec:family">the family maps, where this stream becomes personal</a>' },
 
 russia:{ name:"Russia", cat:"see",
   pop:"About 2½ million Americans report Russian roots — and for many, “Russia” on the ship papers meant a Jewish family fleeing the Tsar.",
@@ -2024,7 +2046,7 @@ russia:{ name:"Russia", cat:"see",
     met:"Tenement poverty the first time; Cold War suspicion the second.",
     pushed:"The first wave built the Lower East Side; the second built Brighton Beach — and filled American science and music.",
     ground:"Russian-speaking arrivals today land in neighborhoods the refuseniks built." },
-  x:"Part 2, marks ⑫ and the Cold War side-story (◇)." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a> · <a class="xref" data-go="mark:1975">“Cold War refugees”</a>' },
 
 france:{ name:"France", cat:"nwe",
   pop:"About 7 million Americans — though most French American stories didn't come from France directly.",
@@ -2037,7 +2059,7 @@ france:{ name:"France", cat:"nwe",
     met:"The Acadians met scattering and years of wandering before Louisiana took them in.",
     pushed:"They kept the language and the music until the country came around to loving both.",
     ground:"Cajun Louisiana and Franco New England — two French Americas, both still cooking." },
-  x:"Part 2, mark ⑤ — the war that expelled France from the continent." },
+  x:'<a class="xref" data-go="mark:1760">“the French are expelled”</a>' },
 
 netherlands:{ name:"The Netherlands", cat:"nwe",
   pop:"About 3½ million Americans.",
@@ -2050,7 +2072,7 @@ netherlands:{ name:"The Netherlands", cat:"nwe",
     met:"England took their colony — the streams that arrive first can still lose the naming rights.",
     pushed:"They didn't need to push; they were already the floor everyone else danced on in New York.",
     ground:"Every New Yorker walks on Dutch ground — and Dutch names — daily." },
-  x:"Part 2, mark ① era." },
+  x:'<a class="xref" data-go="mark:1607">“Jamestown, 1607”</a>' },
 
 norway:{ name:"Norway", cat:"nwe",
   pop:"About 4 million Americans — nearly as many descendants here as Norway has people.",
@@ -2058,12 +2080,12 @@ norway:{ name:"Norway", cat:"nwe",
   w:{MN:5,ND:5,WI:4,SD:4,WA:3,IA:3,MT:3},
   dots:[[-93.27,44.98,"Minneapolis"],[-91.79,43.30,"Decorah, Iowa — Nordic Fest"]],
   card:"Norway is beautiful — fjords, mountains, sea. What it didn't have was farmland. So when America offered free prairie to anyone who would farm it, Norway emptied: it lost a bigger share of its people to America than almost any country ever has. <b>There are nearly as many Norwegian-Americans as Norwegians.</b>",
-  more:"The deal was called the <b>Homestead Act</b>, and it was simple: 160 acres of prairie, free, if your family lived on it and farmed it for five years. For Norwegian families squeezed onto tiny mountain farms, it sounded like a fairy tale. They crossed by the hundred thousand, took the trains west, and met a land with no mountains, no trees, no sea — just grass to the horizon and winters colder than home. They dug in. They built white wooden churches you can still spot from the highway, and sod houses cut from the prairie itself while the lumber came. Minnesota and the Dakotas still carry their names, their pancakes (lefse), their dry humor about the cold. One thing worth saying plainly: the “free” prairie was land the United States had taken from Native nations — the Dakota and Lakota above all. Part 4 tells that story. Two streams can flow through the same field: one arriving, one being pushed out. The map holds both.",
+  more:"The deal was called the <b>Homestead Act</b>, and it was simple: 160 acres of prairie, free, if your family lived on it and farmed it for five years. For Norwegian families squeezed onto tiny mountain farms, it sounded like a fairy tale. They crossed by the hundred thousand, took the trains west, and met a land with no mountains, no trees, no sea — just grass to the horizon and winters colder than home. They dug in. They built white wooden churches you can still spot from the highway, and sod houses cut from the prairie itself while the lumber came. Minnesota and the Dakotas still carry their names, their pancakes (lefse), their dry humor about the cold. One thing worth saying plainly: the “free” prairie was land the United States had taken from Native nations — the Dakota and Lakota above all. <a class='xref' data-go='story:0'>Their own story</a> tells it. Two streams can flow through the same field: one arriving, one being pushed out. The map holds both.",
   facets:{ left:"Too many children, too little farmland — and America was giving land away.",
     met:"Prairie winters, loneliness, locusts — the land itself was the hard part.",
     pushed:"They out-endured the prairie and built the upper Midwest's farms and churches.",
-    ground:"Scandinavian Minnesota — which welcomed the world's newest refugees a century later (tap Somalia)." },
-  x:"Part 2, the tall bars of 1860–1910." },
+    ground:"Scandinavian Minnesota — which welcomed the world's newest refugees a century later (tap <a class='xref' data-go='origin:somalia'>Somalia</a>)." },
+  x:'<a class="xref" data-go="sec:close">the tall bars of 1860–1910</a>' },
 
 sweden:{ name:"Sweden", cat:"nwe",
   pop:"About 3½ million Americans.",
@@ -2076,7 +2098,7 @@ sweden:{ name:"Sweden", cat:"nwe",
     met:"Hard winters on the prairie; long hours in Chicago's kitchens and lumberyards.",
     pushed:"Skilled hands — they rebuilt a burned Chicago and farmed the north.",
     ground:"The Swedish Midwest merged with the Norwegian one into the Scandinavian heart of Minnesota." },
-  x:"Part 2, the tall bars of 1860–1910." },
+  x:'<a class="xref" data-go="sec:close">the tall bars of 1860–1910</a>' },
 
 greece:{ name:"Greece", cat:"see",
   pop:"About 1¼ million Americans.",
@@ -2084,12 +2106,12 @@ greece:{ name:"Greece", cat:"see",
   w:{IL:4,NY:4,MA:4,FL:3,CA:3,MD:2,NH:2},
   dots:[[-73.92,40.77,"Astoria, Queens — Greek America’s capital"],[-87.65,41.88,"Chicago's Greektown"],[-82.76,28.15,"Tarpon Springs — the sponge divers"]],
   card:"Young Greek men came alone in the 1900s, worked anything, and opened the diners that fed working America. Then a strange, wonderful chapter: one Florida town needed sponge divers — and <b>an entire Greek island answered.</b> Tarpon Springs is still more Greek than parts of Greece.",
-  more:"Greece in 1900 was poor and mountainous, and its young men left to earn dowries for their sisters and futures for themselves. In America they shined shoes, sold candy, ran fruit carts — and discovered the diner: the always-open restaurant where a hardworking family could feed other hardworking families. The Greek diner became an American institution: eggs any hour, pie under glass, the owner's cousin at the register. When the 1924 quota law slammed the gate on southern Europeans (Part 2, mark ⑬, explains that law), Greek America grew slowly by itself — until 1965 reopened the gate and Astoria, Queens filled with a second wave. And Tarpon Springs: sponges (the natural kind, from the sea floor) were big business, and the Greek islands had the world's best divers. Word went home; the island of Kalymnos practically moved to Florida. The town still blesses the boats every January, Greek-style, and the bakeries sell baklava to tourists who come just to feel like they've crossed the ocean without leaving Florida.",
+  more:"Greece in 1900 was poor and mountainous, and its young men left to earn dowries for their sisters and futures for themselves. In America they shined shoes, sold candy, ran fruit carts — and discovered the diner: the always-open restaurant where a hardworking family could feed other hardworking families. The Greek diner became an American institution: eggs any hour, pie under glass, the owner's cousin at the register. When the 1924 quota law slammed the gate on southern Europeans (<a class='xref' data-go='mark:1924'>“1924: the gate nearly closes”</a> explains that law), Greek America grew slowly by itself — until 1965 reopened the gate and Astoria, Queens filled with a second wave. And Tarpon Springs: sponges (the natural kind, from the sea floor) were big business, and the Greek islands had the world's best divers. Word went home; the island of Kalymnos practically moved to Florida. The town still blesses the boats every January, Greek-style, and the bakeries sell baklava to tourists who come just to feel like they've crossed the ocean without leaving Florida.",
   facets:{ left:"Poor mountain villages; sisters needing dowries; no future at home.",
     met:"The 1924 gate slammed hardest on southern Europeans like them.",
     pushed:"The diner. Feeding America turned strangers into neighbors, one breakfast at a time.",
     ground:"Astoria stood ready when the gate reopened in 1965." },
-  x:"Part 2, marks ⑬ and ⑯." },
+  x:'<a class="xref" data-go="mark:1924">“1924: the gate nearly closes”</a> · <a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 portugal:{ name:"Portugal", cat:"see",
   pop:"About 1¼ million Americans — mostly from the Azores islands.",
@@ -2102,7 +2124,7 @@ portugal:{ name:"Portugal", cat:"see",
     met:"Dangerous work — years-long whaling voyages, then mill shifts.",
     pushed:"Seamanship and steadiness; whole towns in Massachusetts became Azorean.",
     ground:"When the 1957 volcano struck, the door opened fast — because their communities were already here, vouching." },
-  x:"Part 2, the Ellis-era bars." },
+  x:'<a class="xref" data-go="sec:close">the Ellis-era bars</a>' },
 
 spain:{ name:"Spain", cat:"see",
   pop:"About 1 million Americans claim Spanish roots directly — but Spain's mark on the map is far bigger than its stream.",
@@ -2115,20 +2137,20 @@ spain:{ name:"Spain", cat:"see",
     met:"Their empire lost; their descendants got a moving border instead of a welcome.",
     pushed:"By staying. Four hundred years on the same land is its own argument.",
     ground:"The names on the map — and the oldest non-Native communities in the country." },
-  x:"Part 2, mark ① — and the Mexican American story above." },
+  x:'<a class="xref" data-go="mark:1607">“Jamestown, 1607”</a> · <a class="xref" data-go="special:mexam">the Mexican American story</a>' },
 
 hungary:{ name:"Hungary", cat:"see",
   pop:"About 1½ million Americans.",
   eras:["1880–1924","the 1956 refugees"],
   w:{OH:4,NY:4,NJ:4,PA:3,MI:3,CT:3,IN:2},
   dots:[[-81.69,41.50,"Cleveland — the “second Budapest”"],[-74.45,40.49,"New Brunswick, New Jersey"]],
-  card:"First the Ellis Island wave filled Cleveland's steel mills until people called it the second Budapest. Then 1956: Hungary rose up against Soviet control, Soviet tanks crushed the uprising — and America airlifted in <b>38,000 refugees in a matter of months.</b> When this country wants to open the door fast, it can.",
-  more:"Hungarians came in the great Ellis wave like their neighbors — to the steel flats of Cleveland, the factories of New Jersey — and built the parishes-and-unions world of industrial America. The second chapter is the famous one. In October 1956, Hungarians rose against the Soviet Union, the communist empire that controlled their country after World War II. For a few electric days they were free. Then Soviet tanks rolled into Budapest and crushed it. Two hundred thousand people fled across the border into Austria, carrying almost nothing. And here is the part this atlas wants you to hold: America — which had shut its gate almost completely in 1924 and kept it shut through the 1930s when Jewish refugees begged (Part 2's hardest card, ◇1938–41) — moved fast this time. Special rules, chartered planes, 38,000 people, months not years. Put those two facts side by side and let them argue. The gate is a choice. It always was.",
+  card:"First <a class='xref' data-go='mark:1900'>the Ellis Island wave</a> filled Cleveland's steel mills until people called it the second Budapest. Then 1956: Hungary rose up against Soviet control, Soviet tanks crushed the uprising — and America airlifted in <b>38,000 refugees in a matter of months.</b> When this country wants to open the door fast, it can.",
+  more:"Hungarians came in the great Ellis wave like their neighbors — to the steel flats of Cleveland, the factories of New Jersey — and built the parishes-and-unions world of industrial America. The second chapter is the famous one. In October 1956, Hungarians rose against the Soviet Union, the communist empire that controlled their country after World War II. For a few electric days they were free. Then Soviet tanks rolled into Budapest and crushed it. Two hundred thousand people fled across the border into Austria, carrying almost nothing. And here is the part this atlas wants you to hold: America — which had shut its gate almost completely in 1924 and kept it shut through the 1930s when Jewish refugees begged (the atlas’s hardest card: <a class='xref' data-go='mark:1939'>“refuge denied, 1938–41”</a>) — moved fast this time. Special rules, chartered planes, 38,000 people, months not years. Put those two facts side by side and let them argue. The gate is a choice. It always was.",
   facets:{ left:"Steel-mill wages first; Soviet tanks second.",
     met:"The Ellis wave's usual cold welcome — then, in 1956, an astonishing warm one.",
     pushed:"Work, parishes — and in 1956 they arrived as heroes of a fight America admired.",
     ground:"The 1956ers proved refugees enrich the country — an argument every later refugee wave has stood on." },
-  x:"Part 2, mark ⑫ and the Cold War side-story (◇)." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a> · <a class="xref" data-go="mark:1975">“Cold War refugees”</a>' },
 
 czechia:{ name:"Czechia", cat:"see",
   pop:"About 1½ million Americans (Czech and Czechoslovak).",
@@ -2141,7 +2163,7 @@ czechia:{ name:"Czechia", cat:"see",
     met:"Prairie hardship more than prejudice — their wave drew less fire than most.",
     pushed:"Farm towns, sokols, brass bands — institutions that held for a century.",
     ground:"Their old neighborhoods became other streams' new front doors. That's the system working." },
-  x:"Part 2, the bars of 1850–1910." },
+  x:'<a class="xref" data-go="sec:close">the bars of 1850–1910</a>' },
 
 armenia:{ name:"Armenia", cat:"afme",
   pop:"About half a million Americans.",
@@ -2149,12 +2171,12 @@ armenia:{ name:"Armenia", cat:"afme",
   w:{CA:5,MA:3,NY:3,NJ:2,MI:2},
   dots:[[-118.25,34.14,"Glendale — Armenian LA, beside Tehrangeles"],[-71.18,42.37,"Watertown, Massachusetts"],[-119.79,36.74,"Fresno — Saroyan’s Armenian farms"]],
   card:"In 1915 the Ottoman Empire set out to destroy its Armenian people. About a million were murdered. The world later coined a word for crimes like this: <b>genocide</b> — the attempt to erase an entire people. Survivors scattered across the earth, and many landed in California, where Glendale is now the largest Armenian city outside Armenia.",
-  more:"The Armenians are an ancient Christian people whose homeland sat inside the Ottoman Empire (the empire that became modern Turkey). During World War I, the Empire's government decided its Armenian subjects were enemies — and set out to destroy them: men killed, families marched into the desert without food or water. About a million people were murdered. The word <i>genocide</i> was invented partly to name what was done to them, and this atlas uses the word plainly. Survivors scattered — to France, Lebanon, Syria, America. The first American Armenians farmed grapes and figs around Fresno (the writer William Saroyan grew up there, in that world). Later waves came from Soviet Armenia and from Middle Eastern cities their grandparents had once fled to. Today Glendale, California sits right beside “Tehrangeles” — the Iranian community you'll meet in Part 5's family story. Two ancient peoples, both carried to the same sunny corner of Los Angeles by catastrophe, now neighbors who argue about whose grandmother makes better dolma. Survival looks like that sometimes.",
+  more:"The Armenians are an ancient Christian people whose homeland sat inside the Ottoman Empire (the empire that became modern Turkey). During World War I, the Empire's government decided its Armenian subjects were enemies — and set out to destroy them: men killed, families marched into the desert without food or water. About a million people were murdered. The word <i>genocide</i> was invented partly to name what was done to them, and this atlas uses the word plainly. Survivors scattered — to France, Lebanon, Syria, America. The first American Armenians farmed grapes and figs around Fresno (the writer William Saroyan grew up there, in that world). Later waves came from Soviet Armenia and from Middle Eastern cities their grandparents had once fled to. Today Glendale, California sits right beside “Tehrangeles” — the Iranian community you'll meet in <a class='xref' data-go='sec:family'>the family maps</a>. Two ancient peoples, both carried to the same sunny corner of Los Angeles by catastrophe, now neighbors who argue about whose grandmother makes better dolma. Survival looks like that sometimes.",
   facets:{ left:"Genocide. The word was made for what happened to them.",
     met:"America took survivors in — but had quietly watched the catastrophe happen.",
     pushed:"Vineyards, rugs, trades, memory — they rebuilt a nation's worth of culture in exile.",
     ground:"Glendale receives every new Armenian arrival into a ready-made world." },
-  x:"Part 2, the World War I side-story (◇1914)." },
+  x:'<a class="xref" data-go="mark:1916">“WWI pinches the stream”</a>' },
 
 mexico:{ name:"Mexico", cat:"amer",
   pop:"About 37 million Americans of Mexican origin — the river's biggest modern stream.",
@@ -2162,12 +2184,12 @@ mexico:{ name:"Mexico", cat:"amer",
   w:{CA:5,TX:5,AZ:5,NM:5,NV:4,IL:4,CO:4,WA:3,OR:3,GA:2,NC:2,OK:2,KS:2},
   dots:[[-118.17,34.02,"East LA — Mexican America’s capital"],[-98.49,29.42,"San Antonio"],[-106.49,31.76,"El Paso — a border through one city"],[-87.65,41.85,"Pilsen & Little Village, Chicago"]],
   card:"Not one stream — <b>four</b>. Families fleeing a revolution. Workers America <i>invited</i> when war emptied its fields. The great modern wave that built and fed the Southwest. And before all of those: families who never moved at all, because in 1848 <b>the border moved across them</b>. That fourth story has its own button above.",
-  more:"Take the streams one at a time. <b>1910s:</b> Mexico's revolution — ten years of civil war — sent families north to safety; El Paso and San Antonio grew Mexican neighborhoods that are now over a century old. <b>The 1930s:</b> when the Depression hit, the country did something it rarely talks about. Governments — city, state, and federal — pushed hundreds of thousands of people of Mexican descent onto trains south. <b>Many were American-born citizens.</b> <b>1942–64:</b> then the war came, the farms emptied, and America turned around and <i>invited</i> Mexican workers by the hundred thousand — the <i>bracero</i> program, from the Spanish for “arms.” Pushed out when blamed; invited back when needed. The Nativism Track in Part 2 carries that story. <b>Since 1965:</b> the biggest wave, the one that picked the crops, built the suburbs, staffed the kitchens, and raised much of the modern Southwest. Today's loudest immigration argument is mostly about this stream — and it is the oldest argument in the country wearing new clothes. This card takes no side in it. It only asks you to notice the pattern you now know. And the fourth stream — the families the border crossed in 1848 — never immigrated at all. Tap <b>Mexican Americans</b> above for that story; it changes how you hear all the others.",
+  more:"Take the streams one at a time. <b>1910s:</b> Mexico's revolution — ten years of civil war — sent families north to safety; El Paso and San Antonio grew Mexican neighborhoods that are now over a century old. <b>The 1930s:</b> when the Depression hit, the country did something it rarely talks about. Governments — city, state, and federal — pushed hundreds of thousands of people of Mexican descent onto trains south. <b>Many were American-born citizens.</b> <b>1942–64:</b> then the war came, the farms emptied, and America turned around and <i>invited</i> Mexican workers by the hundred thousand — the <i>bracero</i> program, from the Spanish for “arms.” Pushed out when blamed; invited back when needed. <a class='xref' data-go='sec:nativtrack'>The Nativism Track</a> carries that story. <b>Since 1965:</b> the biggest wave, the one that picked the crops, built the suburbs, staffed the kitchens, and raised much of the modern Southwest. Today's loudest immigration argument is mostly about this stream — and it is the oldest argument in the country wearing new clothes. This card takes no side in it. It only asks you to notice the pattern you now know. And the fourth stream — the families the border crossed in 1848 — never immigrated at all. Tap <a class='xref' data-go='special:mexam'><b>Mexican Americans</b></a> for that story; it changes how you hear all the others.",
   facets:{ left:"Revolution; invitations when America needed arms; wages and family since.",
     met:"Invited and expelled by turns — including citizens, in the 1930s. The argument continues today.",
     pushed:"Work, family, faith — and a food culture the country now cannot imagine itself without.",
     ground:"A hundred-year-old Mexican America receives every new arrival — and the annexed families' four centuries anchor it all." },
-  x:"Part 2, mark ⑧ and the Nativism Track — and the Mexican Americans button above." },
+  x:'<a class="xref" data-go="mark:1848">“1848: the border crosses the people”</a> · <a class="xref" data-go="sec:nativtrack">the Nativism Track</a> · <a class="xref" data-go="special:mexam">the Mexican Americans button</a>' },
 
 cuba:{ name:"Cuba", cat:"amer",
   pop:"About 2½ million Americans.",
@@ -2180,7 +2202,7 @@ cuba:{ name:"Cuba", cat:"amer",
     met:"The warmest welcome any big stream ever got — because their exile suited America's politics.",
     pushed:"They barely had to; they arrived as Cold War heroes and built Miami into a capital.",
     ground:"Every later Latin American stream lands in the bilingual city Cubans built." },
-  x:"Part 2, the Cold War side-story (◇) — and read Haiti's card next. On purpose." },
+  x:'<a class="xref" data-go="mark:1975">“Cold War refugees”</a> — and read <a class="xref" data-go="origin:haiti">Haiti’s card</a> next. On purpose.' },
 
 "dominican-republic":{ name:"The Dominican Republic", cat:"amer",
   pop:"About 2½ million Americans.",
@@ -2188,12 +2210,12 @@ cuba:{ name:"Cuba", cat:"amer",
   w:{NY:5,NJ:4,MA:3,FL:3,RI:3,CT:3,PA:2},
   dots:[[-73.94,40.85,"Washington Heights — Dominican NYC"],[-71.16,42.71,"Lawrence, Massachusetts"],[-71.41,41.82,"Providence"]],
   card:"When the gate reopened in 1965, the Dominican stream poured into one neighborhood: Washington Heights, at Manhattan's northern tip — now home to more Dominicans than anywhere on earth except Santo Domingo. Also: <b>no country its size sends more baseball stars.</b> Not even close.",
-  more:"The Dominican Republic shares an island with Haiti, and for thirty years it was ruled by a dictator named Trujillo — a ruler so total that leaving wasn't allowed. When he fell in 1961 and America's 1965 law reopened the gate (Part 2, mark ⑯), the stream surged: to upper Manhattan, to Providence, to the old mill city of Lawrence, Massachusetts. Dominican New York built bodegas — corner stores that are really neighborhood living rooms — and livery cab fleets, and sent money home every single week; those remittances still hold up whole Dominican towns. The kids went to college; one of them, Adriano Espaillat, became the first Dominican-American member of Congress. And baseball: the island turned America's game into its own national art, then sent the masters back — Pedro Martínez, Sammy Sosa, Juan Soto. On any summer night, more than one big-leaguer in ten traces to one small island. A stream can flow both ways at 95 miles per hour.",
+  more:"The Dominican Republic shares an island with Haiti, and for thirty years it was ruled by a dictator named Trujillo — a ruler so total that leaving wasn't allowed. When he fell in 1961 and America's 1965 law reopened the gate (<a class='xref' data-go='mark:1965'>“1965: the gate reopens”</a>), the stream surged: to upper Manhattan, to Providence, to the old mill city of Lawrence, Massachusetts. Dominican New York built bodegas — corner stores that are really neighborhood living rooms — and livery cab fleets, and sent money home every single week; those remittances still hold up whole Dominican towns. The kids went to college; one of them, Adriano Espaillat, became the first Dominican-American member of Congress. And baseball: the island turned America's game into its own national art, then sent the masters back — Pedro Martínez, Sammy Sosa, Juan Soto. On any summer night, more than one big-leaguer in ten traces to one small island. A stream can flow both ways at 95 miles per hour.",
   facets:{ left:"A fallen dictator, an opened gate, and family already waiting.",
     met:"Crowded schools, hard winters, the usual newcomer squeeze — plus a language wall.",
     pushed:"Bodegas, cabs, remittances, college — the classic ladder, climbed fast.",
     ground:"Washington Heights receives every new Dominican family into a ready world — and hip-hop and baseball both speak Dominican now." },
-  x:"Part 2, mark ⑯." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 haiti:{ name:"Haiti", cat:"amer",
   pop:"About 1¼ million Americans.",
@@ -2201,12 +2223,12 @@ haiti:{ name:"Haiti", cat:"amer",
   w:{FL:5,NY:4,NJ:3,MA:3,GA:2},
   dots:[[-80.19,25.83,"Little Haiti, Miami"],[-73.95,40.65,"Flatbush, Brooklyn"]],
   card:"Haiti did the boldest thing in this atlas <b>before anyone left</b>: in 1804, its enslaved people rose up, freed themselves, and founded the first Black republic in the world. America was so afraid its own enslaved people would get the idea that it refused to even <i>speak</i> to Haiti for fifty-eight years.",
-  more:"Hold the whole arc. 1804: enslaved Haitians defeat Napoleon's army — the strongest in the world — and declare the first republic ever founded by people who freed themselves. The United States, whose economy ran on slavery (Part 2, mark ②), refused to recognize that Haiti existed until 1862. That cold shoulder set a pattern. When Haitian families fled the Duvalier dictators in the 1970s and 80s — crossing the same sea, in the same years, as the Cuban families in the card next door — American ships mostly stopped them on the water and turned them around. Cubans were fleeing a communist enemy, so the door opened; Haitians were fleeing a dictator America tolerated, so it didn't. Same water, different welcome. The stream that made it through built Little Haiti in Miami and a great Haitian Brooklyn — nurses (Haitian-American nurses hold up half the hospitals of New York), teachers, drivers, pastors. After the 2010 earthquake killed a quarter-million people, the stream surged again. Kreyòl, konpa music, soup joumou on January first — independence soup, from the day they freed themselves. They've been celebrating it for 220 years.",
+  more:"Hold the whole arc. 1804: enslaved Haitians defeat Napoleon's army — the strongest in the world — and declare the first republic ever founded by people who freed themselves. The United States, whose economy ran on slavery (<a class='xref' data-go='mark:1619'>“1619: the forced stream arrives”</a>), refused to recognize that Haiti existed until 1862. That cold shoulder set a pattern. When Haitian families fled the Duvalier dictators in the 1970s and 80s — crossing the same sea, in the same years, as the Cuban families in <a class='xref' data-go='origin:cuba'>Cuba’s card</a> — American ships mostly stopped them on the water and turned them around. Cubans were fleeing a communist enemy, so the door opened; Haitians were fleeing a dictator America tolerated, so it didn't. Same water, different welcome. The stream that made it through built Little Haiti in Miami and a great Haitian Brooklyn — nurses (Haitian-American nurses hold up half the hospitals of New York), teachers, drivers, pastors. After the 2010 earthquake killed a quarter-million people, the stream surged again. Kreyòl, konpa music, soup joumou on January first — independence soup, from the day they freed themselves. They've been celebrating it for 220 years.",
   facets:{ left:"Dictators, then a catastrophic earthquake — and a first freedom no one gave them.",
     met:"Ships that turned them around at sea while their neighbors' boats were welcomed.",
     pushed:"Nursing stations, classrooms, churches — quiet essential work, done superbly.",
     ground:"Little Haiti and Haitian Brooklyn caught the earthquake generation when it came." },
-  x:"Part 2, mark ② — and read Cuba's card beside this one. On purpose." },
+  x:'<a class="xref" data-go="mark:1619">“1619: the forced stream arrives”</a> — and read <a class="xref" data-go="origin:cuba">Cuba’s card</a> beside this one. On purpose.' },
 
 jamaica:{ name:"Jamaica", cat:"amer",
   pop:"About 1¼ million Americans.",
@@ -2216,10 +2238,10 @@ jamaica:{ name:"Jamaica", cat:"amer",
   card:"One summer night in 1973, at a block party in the Bronx, a Jamaican kid called DJ Kool Herc looped the drum break — and more or less <b>invented hip-hop</b>. Streams don't just join the river. They change its sound.",
   more:"Jamaican journeys often took two hops: first to Britain (the “Windrush generation,” named for a famous ship), then on to America when the 1965 law opened the gate. Brooklyn's Flatbush became Little Caribbean — Jamaican patties, jerk chicken smoke, reggae from car windows. Jamaican Americans became New York's nurses, teachers, and transit backbone; a Jamaican-American named Colin Powell, born in Harlem, rose to become America's top general and then Secretary of State — the country's chief diplomat. And the sound: Herc's trick at that 1973 party — playing the drum break twice with two turntables — came straight out of Jamaican sound-system culture, where DJs battled with speakers the size of walls. Hip-hop — now among the most listened-to music on earth — has a Jamaican birth certificate. Bob Marley's face hangs in dorm rooms on every continent. For a small island, Jamaica has done an outsized share of the river's singing.",
   facets:{ left:"Small-island economics; family chains through Britain and then New York.",
-    met:"The standard newcomer squeeze — plus being Black in America, which is its own story (Part 4).",
+    met:"The standard newcomer squeeze — plus being Black in America, which is its own story (<a class='xref' data-go='story:1'>told in the African American story</a>).",
     pushed:"Hospitals, schools, transit — and total conquest of the city's soundtrack.",
     ground:"Little Caribbean welcomes each new island stream — and half of music stands on Herc's loop." },
-  x:"Part 2, mark ⑯." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 guatemala:{ name:"Guatemala", cat:"amer",
   pop:"About 2 million Americans.",
@@ -2227,12 +2249,12 @@ guatemala:{ name:"Guatemala", cat:"amer",
   w:{CA:4,TX:3,FL:3,NY:3,NE:2,GA:2},
   dots:[[-118.28,34.05,"Westlake, Los Angeles"],[-96.00,41.25,"the plains meatpacking towns"]],
   card:"In the 1980s, war tore Guatemala — a war the United States had a hand in — and Maya families walked north to safety. Today Guatemalans do some of the country's hardest work: picking, packing, roofing, cleaning. The loudest argument in American politics right now is partly about them. <b>You already know the argument's shape.</b>",
-  more:"Guatemala's civil war ran thirty-six years, and its worst years — the early 1980s — fell hardest on the Maya, the country's Indigenous people, whose villages were destroyed by the hundreds. The United States was entangled in that war, backing the government side; that is a plain historical fact and this card states it plainly. Families fled north on foot, on buses, on freight trains. Many settled Los Angeles's Westlake district; newer arrivals fill the meatpacking towns of Nebraska and Kansas — the newest rural streams in the river, reviving small towns whose young people had left. The work is the economy's hardest: slaughterhouse lines, roofing in July, tomato fields, night cleaning. Some came with permission; many came without it, because the line for permission can be years long and danger doesn't wait. That fact sits at the center of today's immigration argument, and this atlas doesn't tell you what the law should be. It tells you what it has told you all along: when you hear people say the newest arrivals are dangerous, or dirty, or will never really be American — that exact sentence has been said before, about the Irish, the Chinese, the Italians, the Jews. The Nativism Track in Part 2 shows every time. Whatever the law should be, the fear is a rerun.",
+  more:"Guatemala's civil war ran thirty-six years, and its worst years — the early 1980s — fell hardest on the Maya, the country's Indigenous people, whose villages were destroyed by the hundreds. The United States was entangled in that war, backing the government side; that is a plain historical fact and this card states it plainly. Families fled north on foot, on buses, on freight trains. Many settled Los Angeles's Westlake district; newer arrivals fill the meatpacking towns of Nebraska and Kansas — the newest rural streams in the river, reviving small towns whose young people had left. The work is the economy's hardest: slaughterhouse lines, roofing in July, tomato fields, night cleaning. Some came with permission; many came without it, because the line for permission can be years long and danger doesn't wait. That fact sits at the center of today's immigration argument, and this atlas doesn't tell you what the law should be. It tells you what it has told you all along: when you hear people say the newest arrivals are dangerous, or dirty, or will never really be American — that exact sentence has been said before, about the Irish, the Chinese, the Italians, the Jews. <a class='xref' data-go='sec:nativtrack'>The Nativism Track</a> shows every time. Whatever the law should be, the fear is a rerun.",
   facets:{ left:"A thirty-six-year war — one America had a hand in — and the poverty it left.",
     met:"The hardest work, the thinnest welcome, and the center of today's loudest argument.",
     pushed:"The push is happening now — work, kids in school, roots going down.",
     ground:"Being built as you read this. Check back in a generation." },
-  x:"The Nativism Track's last stripe — today." },
+  x:'<a class="xref" data-go="sec:nativtrack">the Nativism Track’s last stripe — today</a>' },
 
 "el-salvador":{ name:"El Salvador", cat:"amer",
   pop:"About 2½ million Americans.",
@@ -2245,7 +2267,7 @@ guatemala:{ name:"Guatemala", cat:"amer",
     met:"Decades of “temporary” status — a welcome that never quite becomes a promise.",
     pushed:"They built the capital's suburbs and fed its workforce; their kids are now in its colleges.",
     ground:"Under construction — and the DC area's Salvadoran world already catches each new arrival." },
-  x:"The Nativism Track's last stripe — today." },
+  x:'<a class="xref" data-go="sec:nativtrack">the Nativism Track’s last stripe — today</a>' },
 
 colombia:{ name:"Colombia", cat:"amer",
   pop:"About 1½ million Americans.",
@@ -2258,7 +2280,7 @@ colombia:{ name:"Colombia", cat:"amer",
     met:"Less fire than most streams drew; being educated and urban softened the landing.",
     pushed:"Professions, small business, and the fastest citizenship-and-voting turnaround around.",
     ground:"Jackson Heights — proof that forty streams can share six blocks." },
-  x:"Part 2, mark ⑯." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 brazil:{ name:"Brazil", cat:"amer",
   pop:"About three-quarters of a million Americans.",
@@ -2266,12 +2288,12 @@ brazil:{ name:"Brazil", cat:"amer",
   w:{MA:4,FL:4,NJ:3,CT:3,CA:2},
   dots:[[-71.42,42.28,"Framingham, Massachusetts"],[-74.16,40.73,"the Ironbound, Newark"]],
   card:"The river's Portuguese-speaking newcomer. Brazilian families clustered where older Portuguese streams had left the language in the air — Massachusetts mill towns, Newark's Ironbound. When Brazil plays in the World Cup, <b>Framingham closes early.</b>",
-  more:"Brazil is South America's giant — half the continent, in Portuguese — and its stream to America is young: mostly since the 1990s, when economic chaos sent middle-class families north. They made a smart landing: places where Portuguese was already spoken, thanks to the Azorean stream a century older (tap Portugal). Framingham, Massachusetts became the unofficial capital; Newark's Ironbound district added Brazilian steakhouses to its Portuguese bakeries. House cleaning, construction, and restaurants built the first generation's ladder; the second is in the state universities. It's a young stream still early in its story — watch it happen in real time. And yes: come World Cup time, the flags come out, the streets fill, and for ninety minutes Framingham is a suburb of São Paulo.",
+  more:"Brazil is South America's giant — half the continent, in Portuguese — and its stream to America is young: mostly since the 1990s, when economic chaos sent middle-class families north. They made a smart landing: places where Portuguese was already spoken, thanks to the Azorean stream a century older (tap <a class='xref' data-go='origin:portugal'>Portugal</a>). Framingham, Massachusetts became the unofficial capital; Newark's Ironbound district added Brazilian steakhouses to its Portuguese bakeries. House cleaning, construction, and restaurants built the first generation's ladder; the second is in the state universities. It's a young stream still early in its story — watch it happen in real time. And yes: come World Cup time, the flags come out, the streets fill, and for ninety minutes Framingham is a suburb of São Paulo.",
   facets:{ left:"Economic whiplash at home in the 90s; family networks since.",
     met:"The newcomer squeeze, softened by landing among Portuguese speakers.",
     pushed:"In progress — cleaning crews to college degrees in one generation.",
     ground:"Being poured now." },
-  x:"Part 2, mark ⑯ era." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 canada:{ name:"Canada", cat:"amer",
   pop:"Roughly 800,000 Canadian-born Americans, plus millions of descendants — the quietest big stream on the map.",
@@ -2279,12 +2301,12 @@ canada:{ name:"Canada", cat:"amer",
   w:{ME:4,VT:4,NH:3,MI:4,WA:4,MA:4,FL:3,CA:3,MN:3,NY:3,ND:2},
   dots:[[-83.05,42.33,"Detroit–Windsor — the friendly border"]],
   card:"The longest peaceful border on earth has leaked people both ways for two centuries — millworkers, professors, hockey players, snowbirds. Here's the strange thing: <b>nobody argues about this stream.</b> Nobody ever has. Sit with that for a second.",
-  more:"Canadians have always crossed easily: French Canadian families into New England's mills (their story is under France), prairie families drifting south, engineers to Detroit, actors to Hollywood, and an endless two-way traffic of students, retirees, and hockey players. It is a big stream — bigger than many that caused national panics. And it has never once triggered the pattern. No signs, no riots, no political party formed to stop Canadians. Why not? Worth thinking about honestly: the stream was mostly white, mostly English-speaking, mostly Protestant, and mostly arrived looking like the people already here. The fear that powers the Nativism Track has never been about numbers alone — it reacts to <i>difference</i>. The Canadian stream is the experiment that proves it. When people tell you their worry is just about jobs, or just about numbers, remember the stream nobody noticed. The dog that didn't bark is evidence too.",
+  more:"Canadians have always crossed easily: French Canadian families into New England's mills (their story is under <a class='xref' data-go='origin:france'>France</a>), prairie families drifting south, engineers to Detroit, actors to Hollywood, and an endless two-way traffic of students, retirees, and hockey players. It is a big stream — bigger than many that caused national panics. And it has never once triggered the pattern. No signs, no riots, no political party formed to stop Canadians. Why not? Worth thinking about honestly: the stream was mostly white, mostly English-speaking, mostly Protestant, and mostly arrived looking like the people already here. The fear that powers <a class='xref' data-go='sec:nativtrack'>the Nativism Track</a> has never been about numbers alone — it reacts to <i>difference</i>. The Canadian stream is the experiment that proves it. When people tell you their worry is just about jobs, or just about numbers, remember the stream nobody noticed. The dog that didn't bark is evidence too.",
   facets:{ left:"Work, weather, family — ordinary reasons, both directions.",
     met:"Nothing. That's the point. No signs, no riots, no party against them.",
     pushed:"Never had to. The door was never closed to them.",
     ground:"Their easy passage is the control experiment the whole atlas measures against." },
-  x:"Hold this card against the Nativism Track and ask why it's empty here." },
+  x:'Hold this card against <a class="xref" data-go="sec:nativtrack">the Nativism Track</a> and ask why it’s empty here.' },
 
 china:{ name:"China", cat:"asia",
   pop:"About 5½ million Americans.",
@@ -2292,12 +2314,12 @@ china:{ name:"China", cat:"asia",
   w:{CA:5,NY:5,WA:4,MA:4,NJ:3,TX:3,HI:4,IL:2},
   dots:[[-122.41,37.79,"San Francisco — the oldest Chinatown"],[-73.83,40.76,"Flushing — the new biggest Chinatown"],[-118.12,34.06,"Monterey Park — the belonging, made visible"]],
   card:"Chinese workers built the hardest half of America's first coast-to-coast railroad — then were pushed out of the celebration photograph. Nine years later, Congress banned Chinese immigration <b>by name</b> — the first time America ever banned a people. The ban lasted 61 years. The Chinese fought it the whole time. And won.",
-  more:"Start with gold: in 1848 gold was found in California, the great rush came the next year (tap Part 2's ◇1849), and young men came from southern China with everyone else. When the gold thinned, the railroad hired them for the job no one else would take: blasting a rail line through the Sierra Nevada mountains — winter tunnels, hanging baskets over cliffs, nitroglycerin. They did it superbly. At the golden-spike ceremony where the two halves of the railroad met, the Chinese crews were kept out of the famous photograph. Then times got hard, politicians needed someone to blame, and mobs burned Chinatowns across the West — in Los Angeles in 1871, a mob killed eighteen Chinese men in one night. In 1882 the fear became federal law: the <b>Chinese Exclusion Act</b>, barring Chinese laborers from entering and Chinese residents from becoming citizens. First and only time a US law banned a nationality by name. It stood for 61 years. Chinese America fought with the country's own tools: in 1898, a young San Francisco-born cook named <b>Wong Kim Ark</b> took his case to the Supreme Court and won the ruling that still protects every American-born child of immigrants: born here means citizen here. Period. When the gate reopened in 1965, students and engineers arrived onto ground the railroad generation's descendants had held for eighty years. Today more Americans trace to China than to Norway. The pattern doesn't erase what it cost. But this is what the whole pattern looks like — pushed out, pushing in, holding the door — run all the way to the end.",
+  more:"Start with gold: in 1848 gold was found in California, the great rush came the next year (see <a class='xref' data-go='mark:1849'>“the Gold Rush”</a>), and young men came from southern China with everyone else. When the gold thinned, the railroad hired them for the job no one else would take: blasting a rail line through the Sierra Nevada mountains — winter tunnels, hanging baskets over cliffs, nitroglycerin. They did it superbly. At the golden-spike ceremony where the two halves of the railroad met, the Chinese crews were kept out of the famous photograph. Then times got hard, politicians needed someone to blame, and mobs burned Chinatowns across the West — in Los Angeles in 1871, a mob killed eighteen Chinese men in one night. In 1882 the fear became federal law: the <b>Chinese Exclusion Act</b>, barring Chinese laborers from entering and Chinese residents from becoming citizens. First and only time a US law banned a nationality by name. It stood for 61 years. Chinese America fought with the country's own tools: in 1898, a young San Francisco-born cook named <b>Wong Kim Ark</b> took his case to the Supreme Court and won the ruling that still protects every American-born child of immigrants: born here means citizen here. Period. When the gate reopened in 1965, students and engineers arrived onto ground the railroad generation's descendants had held for eighty years. Today more Americans trace to China than to Norway. The pattern doesn't erase what it cost. But this is what the whole pattern looks like — pushed out, pushing in, holding the door — run all the way to the end.",
   facets:{ left:"Gold first, then railroad wages; later, universities and opportunity.",
     met:"Mobs, burned Chinatowns, and the only US law ever to ban a people by name — for 61 years.",
     pushed:"Court case by court case — Wong Kim Ark's victory still protects every US-born child.",
     ground:"Today's students and engineers arrive on ground the railroad generation held." },
-  x:"Part 2, marks ⑪ and ⑯, and ◇1849." },
+  x:'<a class="xref" data-go="mark:1882">“the Chinese Exclusion Act”</a> · <a class="xref" data-go="mark:1965">“1965: the gate reopens”</a> · <a class="xref" data-go="mark:1849">“the Gold Rush”</a>' },
 
 japan:{ name:"Japan", cat:"asia",
   pop:"About 1½ million Americans.",
@@ -2305,12 +2327,12 @@ japan:{ name:"Japan", cat:"asia",
   w:{HI:5,CA:4,WA:4,OR:3,NY:2},
   dots:[[-157.86,21.31,"Honolulu — the plantation era"],[-118.24,34.05,"Little Tokyo, Los Angeles"],[-122.33,47.61,"Seattle"]],
   card:"In 1942 the United States government took about 120,000 people of Japanese ancestry — <b>most of them American citizens, most born here</b> — from their homes and locked them in camps. No trials. No crimes. Their answer shames the question: young men from those camps formed the 442nd Regiment and became <b>the most decorated unit of its size in American military history.</b>",
-  more:"Japanese workers came first to Hawai‘i's sugar plantations in the 1880s, then to West Coast farms — where they were so good at coaxing crops from bad land that their success itself became the complaint against them. California passed laws saying they couldn't own land; the 1924 quota law barred Japanese immigration completely (Part 2, mark ⑬). Then December 7, 1941: Japan's navy attacked the American fleet at Pearl Harbor, Hawai‘i, and America entered World War II. Ten weeks later, the government ordered every person of Japanese ancestry off the West Coast — farmers, shopkeepers, grandmothers, babies. Families sold everything in days, or lost it, and were sent to camps behind barbed wire in the desert. Nothing like it was done to German or Italian Americans as a group, though those countries were enemies too. The difference was faces. From inside those camps, young men volunteered for the army — the 442nd, whose motto was “Go for Broke,” came home the most decorated unit of its size in the country's history. They answered “are you really American?” with medals, while their parents lived behind the wire that question built. In 1988 the United States formally apologized and paid each surviving internee. The apology was real. So was the wire. This atlas keeps both.",
+  more:"Japanese workers came first to Hawai‘i's sugar plantations in the 1880s, then to West Coast farms — where they were so good at coaxing crops from bad land that their success itself became the complaint against them. California passed laws saying they couldn't own land; the 1924 quota law barred Japanese immigration completely (<a class='xref' data-go='mark:1924'>“1924: the gate nearly closes”</a>). Then December 7, 1941: Japan's navy attacked the American fleet at Pearl Harbor, Hawai‘i, and America entered World War II. Ten weeks later, the government ordered every person of Japanese ancestry off the West Coast — farmers, shopkeepers, grandmothers, babies. Families sold everything in days, or lost it, and were sent to camps behind barbed wire in the desert. Nothing like it was done to German or Italian Americans as a group, though those countries were enemies too. The difference was faces. From inside those camps, young men volunteered for the army — the 442nd, whose motto was “Go for Broke,” came home the most decorated unit of its size in the country's history. They answered “are you really American?” with medals, while their parents lived behind the wire that question built. In 1988 the United States formally apologized and paid each surviving internee. The apology was real. So was the wire. This atlas keeps both.",
   facets:{ left:"Plantation wages, then farmland of their own — earned twice over.",
     met:"Land bans, the 1924 bar, and in 1942, American camps for American citizens.",
     pushed:"The 442nd's medals; forty years of pressing until the country formally apologized in 1988.",
     ground:"Their fight made 'never again, to anyone' a rule later panics have had to answer to." },
-  x:"Part 2, marks ⑬ and ⑮." },
+  x:'<a class="xref" data-go="mark:1924">“1924: the gate nearly closes”</a> · <a class="xref" data-go="mark:1942">“1942: Japanese internment”</a>' },
 
 "south-korea":{ name:"South Korea", cat:"asia",
   pop:"About 2 million Americans.",
@@ -2323,7 +2345,7 @@ japan:{ name:"Japan", cat:"asia",
     met:"The grind, the language wall — and in 1992, fire and slow help in LA.",
     pushed:"Groceries, churches, colleges, city hall — the ladder climbed in two generations flat.",
     ground:"Koreatown rebuilt receives each new arrival — and the culture now flows both ways." },
-  x:"Part 2, mark ⑯." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 philippines:{ name:"The Philippines", cat:"asia",
   pop:"About 4½ million Americans.",
@@ -2336,7 +2358,7 @@ philippines:{ name:"The Philippines", cat:"asia",
     met:"Workable-but-not-welcome: barred from citizenship and marriage, penned into the hardest work.",
     pushed:"Itliong's grape strike; the nursing pipeline that made them indispensable.",
     ground:"Every hospital shift tonight stands partly on manong ground." },
-  x:"Part 2, ◇1898 and mark ⑯." },
+  x:'<a class="xref" data-go="mark:1898">“1898: the flag sails”</a> · <a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 vietnam:{ name:"Vietnam", cat:"asia",
   pop:"About 2¼ million Americans.",
@@ -2344,12 +2366,12 @@ vietnam:{ name:"Vietnam", cat:"asia",
   w:{CA:5,TX:5,WA:3,VA:3,LA:3,MA:2,MN:2,GA:2},
   dots:[[-117.99,33.75,"Little Saigon — the biggest outside Vietnam"],[-95.37,29.76,"Houston"],[-89.90,30.03,"Versailles, NOLA — rebuilt twice"],[-121.89,37.34,"San Jose"]],
   card:"When the Vietnam War ended in 1975, families fled in small boats onto the open sea — choosing the ocean over what was behind them. Little Saigon in Orange County grew from strawberry fields into the largest Vietnamese community outside Vietnam. <b>This one happened twenty minutes from home, to your neighbors, in living memory.</b>",
-  more:"America fought a long war in Vietnam — trying to keep the South from being conquered by the communist North — and lost. When Saigon fell in April 1975, the airlifts went first: 130,000 people in weeks. Then, for years, came the <b>boat people</b>: families paying everything for space on overloaded fishing boats, facing storms and pirates, hoping a passing ship would take them to a refugee camp and the camp would someday yield a country. Hundreds of thousands made it; many did not. America took in more than a million Vietnamese over the following decades — the largest refugee resettlement in its history. Orange County's Little Saigon became the capital of overseas Vietnam: pho and paperwork, jewelry stores and journalism, three generations deep. Gulf Coast Vietnamese rebuilt shrimping fleets — and in 1979, when the Ku Klux Klan (a violent white-supremacist group you will meet again in Part 3) sent armed boats to burn them off Texas waters, they held their water and won in court. New Orleans's Versailles community rebuilt after the war and again after Hurricane Katrina, faster than the neighborhoods around it. New stream, familiar arc — but this one is local. The atlas's reader lives twenty minutes from its capital. These are not history-book people. They are neighbors, and their story is still warm.",
+  more:"America fought a long war in Vietnam — trying to keep the South from being conquered by the communist North — and lost. When Saigon fell in April 1975, the airlifts went first: 130,000 people in weeks. Then, for years, came the <b>boat people</b>: families paying everything for space on overloaded fishing boats, facing storms and pirates, hoping a passing ship would take them to a refugee camp and the camp would someday yield a country. Hundreds of thousands made it; many did not. America took in more than a million Vietnamese over the following decades — the largest refugee resettlement in its history. Orange County's Little Saigon became the capital of overseas Vietnam: pho and paperwork, jewelry stores and journalism, three generations deep. Gulf Coast Vietnamese rebuilt shrimping fleets — and in 1979, when the Ku Klux Klan (a violent white-supremacist group you will meet again in <a class='xref' data-go='sec:pattern'>the Three-Act Story</a>) sent armed boats to burn them off Texas waters, they held their water and won in court. New Orleans's Versailles community rebuilt after the war and again after Hurricane Katrina, faster than the neighborhoods around it. New stream, familiar arc — but this one is local. The atlas's reader lives twenty minutes from its capital. These are not history-book people. They are neighbors, and their story is still warm.",
   facets:{ left:"A lost war and a new government that punished the losing side.",
     met:"Refugee camps, suspicion — and armed boats sent against their shrimpers in 1979.",
     pushed:"Held their water, won in court, rebuilt twice — and built Little Saigon three generations deep.",
     ground:"The largest refugee resettlement in US history became the proof refugees build, not burden." },
-  x:"Part 2, mark ⑰." },
+  x:'<a class="xref" data-go="mark:1978">“the Vietnamese arrive”</a>' },
 
 india:{ name:"India", cat:"asia",
   pop:"About 5 million Americans.",
@@ -2357,12 +2379,12 @@ india:{ name:"India", cat:"asia",
   w:{CA:5,NJ:5,TX:4,NY:4,IL:4,WA:4,GA:3,VA:3,MA:3},
   dots:[[-74.34,40.57,"Oak Tree Road — the biggest Little India"],[-121.89,37.34,"Silicon Valley"],[-121.62,39.14,"Yuba City — Sikh farms since 1906"]],
   card:"In 1923 the Supreme Court told Bhagat Singh Thind — a Sikh immigrant who had served in the US Army — that he could never be a citizen, and took citizenship <b>back</b> from Indians who already had it. Forty years later the gate reopened, and today a huge share of Silicon Valley traces to India. What came later doesn't erase what came first. It answers it.",
-  more:"The first Indian Americans were Sikh farmers — men from Punjab who reached California around 1906 and made its orchards bloom. The welcome was the usual: a mob drove Indian workers out of Bellingham, Washington in 1907, and in 1923 came the coldest move of all. Bhagat Singh Thind — US Army veteran — asked for citizenship, which the law then reserved for “white persons.” The Supreme Court ruled Indians weren't white, and the government then stripped citizenship from Indians who had already earned it. Some lost land, businesses, everything; one man, Vaishno Das Bagai, left a note saying America had made him “a man without a country.” Then 1965 (Part 2, mark ⑯): the new law favored doctors, engineers, and scientists, and India — with its English-speaking universities — answered by the hundred thousand. Indian doctors staffed the small-town hospitals no one else would; Indian engineers helped build the computer age; Oak Tree Road in New Jersey became the biggest Little India outside India, and the National Spelling Bee became, delightfully, an Indian-American family tradition. Today the stream's kids run companies, hospitals, and states. The atlas's Part 3 calls this “standing on held ground” — and this card is its cleanest example: the doctor arriving tonight walks through a door the Thind generation was told would never open.",
+  more:"The first Indian Americans were Sikh farmers — men from Punjab who reached California around 1906 and made its orchards bloom. The welcome was the usual: a mob drove Indian workers out of Bellingham, Washington in 1907, and in 1923 came the coldest move of all. Bhagat Singh Thind — US Army veteran — asked for citizenship, which the law then reserved for “white persons.” The Supreme Court ruled Indians weren't white, and the government then stripped citizenship from Indians who had already earned it. Some lost land, businesses, everything; one man, Vaishno Das Bagai, left a note saying America had made him “a man without a country.” Then 1965 (<a class='xref' data-go='mark:1965'>“1965: the gate reopens”</a>): the new law favored doctors, engineers, and scientists, and India — with its English-speaking universities — answered by the hundred thousand. Indian doctors staffed the small-town hospitals no one else would; Indian engineers helped build the computer age; Oak Tree Road in New Jersey became the biggest Little India outside India, and the National Spelling Bee became, delightfully, an Indian-American family tradition. Today the stream's kids run companies, hospitals, and states. The <a class='xref' data-go='sec:pattern'>Three-Act Story</a> calls this “standing on held ground” — and this card is its cleanest example: the doctor arriving tonight walks through a door the Thind generation was told would never open.",
   facets:{ left:"Punjab's farmers first; after 1965, the professional invitation.",
     met:"Mobs in 1907; in 1923, citizenship itself taken back by the Supreme Court.",
     pushed:"They stayed, farmed, sued, and waited; the 1965 generation then earned indispensability.",
     ground:"Tonight's arriving doctor walks through the door Thind was told would never open." },
-  x:"Part 2, mark ⑯ — and Part 3, Act 3." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a> · <a class="xref" data-go="sec:pattern">the three-act story’s held door</a>' },
 
 pakistan:{ name:"Pakistan", cat:"asia",
   pop:"About 700,000 Americans.",
@@ -2370,12 +2392,12 @@ pakistan:{ name:"Pakistan", cat:"asia",
   w:{NY:4,NJ:4,TX:4,CA:3,IL:3,VA:3},
   dots:[[-73.97,40.64,"Little Pakistan, Brooklyn"],[-95.37,29.76,"Houston"]],
   card:"Doctors, engineers, cab drivers, shopkeepers — a steady stream through the reopened gate of 1965. Then came September 11, 2001, and this stream faced the pattern's newest test: <b>the fear turned on Muslim Americans</b>, and Brooklyn's Little Pakistan emptied by thousands.",
-  more:"First, what happened, because you deserve it told straight: on September 11, 2001, nineteen terrorists hijacked four passenger airplanes and flew them into buildings — the Twin Towers in New York and the Pentagon near Washington; the fourth crashed in a field when passengers fought back. Nearly three thousand people were murdered. The attackers claimed to act in the name of Islam. They no more spoke for the world's Muslims than a mob speaks for its whole city — but fear doesn't check its math. In the months after, the government required men from mostly-Muslim countries to register and be questioned; mosques were watched; neighbors eyed neighbors. Brooklyn's Little Pakistan — a neighborhood of cab drivers, nurses, and shopkeepers along Coney Island Avenue — lost thousands of residents, some deported over paperwork, some fleeing to Canada rather than wait to be questioned about a crime they hated as much as anyone. Here is the pattern-fact this card exists to teach: the fear on the Nativism Track (the red stripe in Part 2) doesn't always aim at the newest stream. It aims where fear points it — at Catholics in 1850, at Japanese Americans in 1942, at Muslim Americans in 2001. Loyal Americans, every time, paying for the crimes of people who merely resembled them. Twenty years on, Little Pakistan has partly refilled; its kids are NYPD officers, doctors, city council members. The test keeps being passed by the people it keeps being unfairly given to.",
+  more:"First, what happened, because you deserve it told straight: on September 11, 2001, nineteen terrorists hijacked four passenger airplanes and flew them into buildings — the Twin Towers in New York and the Pentagon near Washington; the fourth crashed in a field when passengers fought back. Nearly three thousand people were murdered. The attackers claimed to act in the name of Islam. They no more spoke for the world's Muslims than a mob speaks for its whole city — but fear doesn't check its math. In the months after, the government required men from mostly-Muslim countries to register and be questioned; mosques were watched; neighbors eyed neighbors. Brooklyn's Little Pakistan — a neighborhood of cab drivers, nurses, and shopkeepers along Coney Island Avenue — lost thousands of residents, some deported over paperwork, some fleeing to Canada rather than wait to be questioned about a crime they hated as much as anyone. Here is the pattern-fact this card exists to teach: the fear on <a class='xref' data-go='sec:nativtrack'>the Nativism Track</a> — the red stripe under the timeline — doesn't always aim at the newest stream. It aims where fear points it — at Catholics in 1850, at Japanese Americans in 1942, at Muslim Americans in 2001. Loyal Americans, every time, paying for the crimes of people who merely resembled them. Twenty years on, Little Pakistan has partly refilled; its kids are NYPD officers, doctors, city council members. The test keeps being passed by the people it keeps being unfairly given to.",
   facets:{ left:"The 1965 professional stream, plus the shopkeeper's classic ladder.",
     met:"After 2001: registrations, watched mosques, an emptying neighborhood — fear aimed at the loyal.",
     pushed:"Stayed, served, ran for office; the neighborhood's kids now wear the city's uniforms.",
     ground:"Their endurance is the newest layer of held ground for every Muslim American stream." },
-  x:"The Nativism Track, last stripe — and Part 2, mark ⑮ for the 1942 rhyme." },
+  x:'<a class="xref" data-go="sec:nativtrack">the Nativism Track’s last stripe</a> · <a class="xref" data-go="mark:1942">“1942: Japanese internment”</a>' },
 
 iran:{ name:"Iran", cat:"afme",
   pop:"About 600,000 Americans — one of the most-educated big immigrant groups in the country.",
@@ -2383,12 +2405,12 @@ iran:{ name:"Iran", cat:"afme",
   w:{CA:5,NY:3,TX:3,MD:3,VA:3},
   dots:[[-118.44,34.06,"Tehrangeles — Westwood, LA"],[-73.73,40.79,"Great Neck — Persian Jewish New York"],[-118.40,34.07,"Beverly Hills"]],
   card:"In 1979 a revolution took Iran, and the people who couldn't live under it — doctors, poets, engineers, TV producers — landed mostly in Los Angeles. Westwood became <b>“Tehrangeles,”</b> the capital of Iranian life outside Iran. And “Iranian American” turns out to be four streams wearing one name.",
-  more:"Iran — ancient Persia — had sent students to American universities for decades; many stayed. Then 1979: a revolution overthrew the Shah (Iran's king) and built an Islamic republic in his place, and Iranians who couldn't or wouldn't live under the new rules left, fast. Exile skimmed the educated: few groups anywhere carry more schooling per family. They remade west Los Angeles — Persian bookstores, kebab palaces, Nowruz (the Persian new year) celebrated on the boulevards every spring. Now count the streams inside the stream. <b>Muslim Iranians</b> — the majority. <b>Jewish Iranians</b> — a community 2,500 years old, one of the oldest on earth, moved nearly whole to Los Angeles and to Great Neck, New York. Part 5's family ties into this one. <b>Bahá'í Iranians</b> — still persecuted for their faith at home. And <b>Armenian Iranians</b>, who joined Glendale's Armenians next door. Four faiths, one language, one cuisine argument, one card. If this atlas has taught you anything, you saw this coming: no place is one thing — and Iran might be the atlas's best proof.",
+  more:"Iran — ancient Persia — had sent students to American universities for decades; many stayed. Then 1979: a revolution overthrew the Shah (Iran's king) and built an Islamic republic in his place, and Iranians who couldn't or wouldn't live under the new rules left, fast. Exile skimmed the educated: few groups anywhere carry more schooling per family. They remade west Los Angeles — Persian bookstores, kebab palaces, Nowruz (the Persian new year) celebrated on the boulevards every spring. Now count the streams inside the stream. <b>Muslim Iranians</b> — the majority. <b>Jewish Iranians</b> — a community 2,500 years old, one of the oldest on earth, moved nearly whole to Los Angeles and to Great Neck, New York. The family in <a class='xref' data-go='sec:family'>the family maps</a> ties into this one. <b>Bahá'í Iranians</b> — still persecuted for their faith at home. And <b>Armenian Iranians</b>, who joined Glendale's Armenians next door. Four faiths, one language, one cuisine argument, one card. If this atlas has taught you anything, you saw this coming: no place is one thing — and Iran might be the atlas's best proof.",
   facets:{ left:"Revolution — and new rules that made staying impossible for millions.",
     met:"Cold-war-with-Iran politics meant suspicion here while home became unreachable.",
     pushed:"Credentials plus stubbornness: they rebuilt professional lives and a whole Persian LA.",
     ground:"Tehrangeles anchors every Iranian arrival since — of all four faiths." },
-  x:"Part 2, mark ⑱ — and Part 5, where this stream turns personal." },
+  x:'<a class="xref" data-go="mark:1981">“the Iranian Jews”</a> · <a class="xref" data-go="sec:family">the family maps, where this stream turns personal</a>' },
 
 israel:{ name:"Israel", cat:"afme",
   pop:"Several hundred thousand Israeli-born Americans.",
@@ -2396,12 +2418,12 @@ israel:{ name:"Israel", cat:"afme",
   w:{NY:5,CA:4,NJ:3,FL:3},
   dots:[[-118.38,34.05,"Los Angeles"],[-74.0,40.71,"New York"]],
   card:"A strange loop in the river: a country built largely by Jewish streams <b>out</b> of everywhere now sends its own stream <b>to</b> America — tech workers, artists, and falafel that argues with the local hummus. Some streams flow both directions.",
-  more:"Israel was founded in 1948 largely by Jewish refugees — from Europe's catastrophe, and from the Middle Eastern communities that closed in the years after (mark ⑱ tells that story). So an Israeli stream to America is a stream made of other streams, doubling back. It flows steadily: engineers to Silicon Valley and New York tech, academics, artists, young people after army service seeing the world and staying. Israeli Americans knit into the older American Jewish world — same holidays, different accents, friendly arguments about whose hummus is right (no one yields). Part 5's family took this route in reverse and forward at once: from Iran to Israel in 1950, then onward. Streams fork, loop, and braid. This one braids twice.",
+  more:"Israel was founded in 1948 largely by Jewish refugees — from Europe's catastrophe, and from the Middle Eastern communities that closed in the years after (<a class='xref' data-go='mark:1981'>“the Iranian Jews” card</a> tells that story). So an Israeli stream to America is a stream made of other streams, doubling back. It flows steadily: engineers to Silicon Valley and New York tech, academics, artists, young people after army service seeing the world and staying. Israeli Americans knit into the older American Jewish world — same holidays, different accents, friendly arguments about whose hummus is right (no one yields). The family in <a class='xref' data-go='sec:family'>the family maps</a> took this route in reverse and forward at once: from Iran to Israel around 1950, then onward. Streams fork, loop, and braid. This one braids twice.",
   facets:{ left:"Opportunity, mostly — tech, study, restlessness after army service.",
     met:"A soft landing into a Jewish American world a century in the making.",
     pushed:"Straight into tech, medicine, and the arts — the ladder was already standing.",
     ground:"They stand on Ellis Island ground — and add a new floor to it." },
-  x:"Part 2, mark ⑱ — and Part 5." },
+  x:'<a class="xref" data-go="mark:1981">“the Iranian Jews”</a> · <a class="xref" data-go="sec:family">the family maps</a>' },
 
 lebanon:{ name:"Lebanon", cat:"afme",
   pop:"About half a million Americans — the oldest and largest Arab American stream.",
@@ -2414,7 +2436,7 @@ lebanon:{ name:"Lebanon", cat:"afme",
     met:"The Ellis wave's suspicions — plus a neighborhood literally bulldozed.",
     pushed:"Peddler's pack → Main Street store → Dearborn's civic power.",
     ground:"Every later Arab stream lands in the Dearborn they built." },
-  x:"Part 2, mark ⑫." },
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a>' },
 
 nigeria:{ name:"Nigeria", cat:"afme",
   pop:"About 750,000 Americans — and no stream has a larger share of families holding advanced degrees.",
@@ -2422,12 +2444,12 @@ nigeria:{ name:"Nigeria", cat:"afme",
   w:{TX:5,MD:4,GA:4,NY:4,NJ:3,IL:3,CA:3},
   dots:[[-95.37,29.76,"Houston — Nigerian America’s capital"],[-76.87,38.94,"Prince George’s County"]],
   card:"Africa's giant sends America its strivers: no stream has a larger share of families holding advanced university degrees than the Nigerian one. Doctors, engineers, professors, nurses — and a second generation everywhere in American medicine, letters, and music. <b>Jollof rice at the block party; Nollywood on the laptop; church all Sunday long.</b>",
-  more:"Nigeria is Africa's most populous country — one in six Africans is Nigerian — and its American stream, flowing mostly since the 1980s, is built on education: families that sold land to send one child to medical school, students who stayed, professionals recruited by hospitals and universities. Houston is the capital; Maryland's Prince George's County the eastern anchor. The second generation's names are all over American achievement — in hospitals, in publishing, in music. Now hold the atlas's careful distinction: this <b>chosen</b> African stream is a different stream from the <b>forced</b> one of 1619–1808 (Part 4 tells that story with the care it demands). Different journeys. Different histories. But in America, both streams live under the same color line. And the new stream walks on cleared ground — the schools, the rights, the open doors. The African American freedom struggle cleared it, over centuries. Nigerian Americans know this; the two communities are still learning each other, sometimes bumpily, at church and cookout and city council. One more current runs backward: Ghana and Nigeria now invite the descendants of the forced stream to visit, settle, and reclaim citizenship. Rivers can run home.",
+  more:"Nigeria is Africa's most populous country — one in six Africans is Nigerian — and its American stream, flowing mostly since the 1980s, is built on education: families that sold land to send one child to medical school, students who stayed, professionals recruited by hospitals and universities. Houston is the capital; Maryland's Prince George's County the eastern anchor. The second generation's names are all over American achievement — in hospitals, in publishing, in music. Now hold the atlas's careful distinction: this <b>chosen</b> African stream is a different stream from the <b>forced</b> one of 1619–1808 (<a class='xref' data-go='story:1'>the forced stream’s own story</a> tells it with the care it demands). Different journeys. Different histories. But in America, both streams live under the same color line. And the new stream walks on cleared ground — the schools, the rights, the open doors. The African American freedom struggle cleared it, over centuries. Nigerian Americans know this; the two communities are still learning each other, sometimes bumpily, at church and cookout and city council. One more current runs backward: Ghana and Nigeria now invite the descendants of the forced stream to visit, settle, and reclaim citizenship. Rivers can run home.",
   facets:{ left:"Education as the family project; opportunity as the family bet.",
     met:"The newcomer squeeze plus America's color line — inherited, not chosen.",
     pushed:"Degrees, hospitals, pulpits — indispensability as strategy.",
     ground:"They stand on ground the African American struggle cleared — and add to it." },
-  x:"Part 2, mark ⑯ era — and Part 4's forced-stream story." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a> · <a class="xref" data-go="story:1">the forced stream’s own story</a>' },
 
 ethiopia:{ name:"Ethiopia", cat:"afme",
   pop:"About 400,000 Americans.",
@@ -2440,7 +2462,7 @@ ethiopia:{ name:"Ethiopia", cat:"afme",
     met:"Starting over from professional lives into night shifts — the classic refugee restart.",
     pushed:"Cabs, clinics, restaurants, churches — DC runs partly on Ethiopian steadiness.",
     ground:"The diaspora capital now catches families from every East African storm." },
-  x:"Part 2, mark ⑯ era." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 somalia:{ name:"Somalia", cat:"afme",
   pop:"About 250,000 Americans.",
@@ -2453,7 +2475,7 @@ somalia:{ name:"Somalia", cat:"afme",
     met:"Cold, suspicion, and a mayor's open letter asking them to stop coming.",
     pushed:"Storefronts, schools, soccer titles, Congress — visible, fast, undeniable.",
     ground:"Little Mogadishu now anchors East African arrival across the Midwest." },
-  x:"The Nativism Track (the argument's shape) — and mark ⑯ era." },
+  x:'<a class="xref" data-go="sec:nativtrack">the Nativism Track</a> · <a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 egypt:{ name:"Egypt", cat:"afme",
   pop:"About 300,000 Americans.",
@@ -2466,7 +2488,7 @@ egypt:{ name:"Egypt", cat:"afme",
     met:"The post-2001 suspicion of all things Middle Eastern — aimed, with special irony, at Christians too.",
     pushed:"Pharmacies, clinics, churches — quiet professional indispensability.",
     ground:"Jersey City's Coptic world receives each new family whole." },
-  x:"Part 2, mark ⑯." },
+  x:'<a class="xref" data-go="mark:1965">“1965: the gate reopens”</a>' },
 
 ghana:{ name:"Ghana", cat:"afme",
   pop:"About 250,000 Americans.",
@@ -2474,20 +2496,20 @@ ghana:{ name:"Ghana", cat:"afme",
   w:{NY:4,NJ:3,MD:3,VA:2,OH:2,MA:2},
   dots:[[-73.90,40.86,"the Bronx — Little Accra"],[-71.80,42.26,"Worcester, Massachusetts"]],
   card:"Nurses, engineers, pastors — the Bronx's Ghanaian blocks throw the borough's best parties. And Ghana runs a current no other country does: it formally invites the <b>descendants of the forced stream</b> to return, visit, settle, and take citizenship. They call it the Year of Return. <b>Rivers can run home.</b>",
-  more:"Ghana — the first sub-Saharan African country to win independence from colonial rule, in 1957 — sends America a steady stream of strivers: nurses and home health aides who hold up New York's care economy, engineers, accountants, and pastors whose churches run all Sunday long. Little Accra in the Bronx and a strong Worcester, Massachusetts community anchor the map. But Ghana's most remarkable role in this atlas points the other way. The old slave forts still stand on Ghana's coast — stone castles where captives were held before the Middle Passage (Part 4 tells that story properly). Ghana has turned them into places of pilgrimage, and in 2019 it declared the Year of Return, inviting the descendants of the enslaved — African Americans whose exact origins the trade deliberately erased — to come back: to visit, to settle, to claim citizenship. Thousands have. For families who cannot point to their village on any map, Ghana offers a door marked <i>close enough — welcome home</i>. No other card in this atlas gets to say that.",
+  more:"Ghana — the first sub-Saharan African country to win independence from colonial rule, in 1957 — sends America a steady stream of strivers: nurses and home health aides who hold up New York's care economy, engineers, accountants, and pastors whose churches run all Sunday long. Little Accra in the Bronx and a strong Worcester, Massachusetts community anchor the map. But Ghana's most remarkable role in this atlas points the other way. The old slave forts still stand on Ghana's coast — stone castles where captives were held before the Middle Passage (<a class='xref' data-go='story:1'>the forced stream’s own story</a> tells it properly). Ghana has turned them into places of pilgrimage, and in 2019 it declared the Year of Return, inviting the descendants of the enslaved — African Americans whose exact origins the trade deliberately erased — to come back: to visit, to settle, to claim citizenship. Thousands have. For families who cannot point to their village on any map, Ghana offers a door marked <i>close enough — welcome home</i>. No other card in this atlas gets to say that.",
   facets:{ left:"Independence-era pride plus striver economics.",
     met:"The standard squeeze — softened by strong churches and hometown associations.",
     pushed:"The care economy: nursing America's grandparents is this stream's quiet monument.",
     ground:"And a door held open in the other direction — for the forced stream's descendants." },
-  x:"Part 4's forced-stream story — this card is its hopeful echo." },
+  x:'<a class="xref" data-go="story:1">the forced stream’s own story</a> — this card is its hopeful echo' },
 
 "united-states":{ name:"The United States", cat:"amer",
   pop:"All 340 million of us — every dot on this map is downstream of somewhere.",
   eras:["15,000+ years and counting"],
   w:{},
-  dots:[[-73.97,40.78,"Manhattan — see Part 5"]],
-  card:"You tapped the river itself! Every stream on this map flows here — so there's no arrow to draw. But remember two things about the river's own water: the first peoples are <b>still here</b> (tap Native nations). And Americans never stopped moving <i>inside</i> the river — Part 4 tells about six million people who made a great migration without ever crossing a border.",
-  more:"A country of 340 million where almost everyone is downstream of somewhere else — that's the whole atlas in one sentence. But tapping this button earns you the two easily-forgotten truths. First: the people who were here fifteen thousand years before the word “America” are not history. They are 574 nations, present tense, with governments and languages and land (the Native nations button tells it right). Second: arrival isn't the end of movement. Americans churn constantly — six million Black Southerners rode north in the Great Migration (Part 4), Dust Bowl families drove west when the sky turned to dirt (Part 2, ◇1930s), Puerto Ricans flew to New York as citizens moving within their own country, and one small girl in Part 5 moved from Manhattan to California. The river has currents inside it. You're in one right now, whether you can feel it or not.",
+  dots:[[-73.97,40.78,"Manhattan — see the family maps"]],
+  card:"You tapped the river itself! Every stream on this map flows here — so there's no arrow to draw. But remember two things about the river's own water: the first peoples are <b>still here</b> (tap <a class='xref' data-go='special:native'>Native nations</a>). And Americans never stopped moving <i>inside</i> the river — <a class='xref' data-go='story:1'>the forced stream's own story</a> tells of six million people who made a great migration without ever crossing a border.",
+  more:"A country of 340 million where almost everyone is downstream of somewhere else — that's the whole atlas in one sentence. But tapping this button earns you the two easily-forgotten truths. First: the people who were here fifteen thousand years before the word “America” are not history. They are 574 nations, present tense, with governments and languages and land (<a class='xref' data-go='special:native'>the Native nations button</a> tells it right). Second: arrival isn't the end of movement. Americans churn constantly — six million Black Southerners rode north in the <a class='xref' data-go='mark:1935'>Great Migration</a>, Dust Bowl families drove west when the sky turned to dirt (<a class='xref' data-go='mark:1933'>“the Dust Bowl”</a>), Puerto Ricans flew to New York as citizens moving within their own country, and one small girl in <a class='xref' data-go='sec:family'>the family maps</a> moved from Manhattan to California. The river has currents inside it. You're in one right now, whether you can feel it or not.",
   facets:null,
   x:"Everything below ↓" }
 };
@@ -2506,14 +2528,14 @@ native:{ name:"Native nations", cat:"afme", chip:"Native nations",
   wslugs:[], arcs:[],
   w:{OK:5,AZ:5,NM:5,SD:4,MT:4,AK:5,ND:3,WA:3,NC:3,MN:3,WI:3,OR:2,NV:2,UT:2,CA:2,NY:2},
   dots:[[-109.05,35.68,"the Navajo Nation — bigger than West Virginia"],[-97.5,35.47,"Oklahoma — where the removals ended"],[-102.55,43.02,"Pine Ridge — the Lakota"],[-149.90,61.22,"Alaska — 200+ Native villages"]],
-  card:"The first peoples were not a stream into somebody else's river. <b>For fifteen thousand years, they were the river.</b> This map shows where their nations are strong today — and why Oklahoma is so full of nations that started somewhere else. Their story is told properly in Part 4. It does not end in the past tense.",
-  more:"Read this map like a detective. Oklahoma glows because the United States government marched dozens of nations there at gunpoint in the 1830s — the Trail of Tears was one of those marches (Part 2, ◇1830s, and Part 4 tell it plainly). The Southwest glows because the Navajo, Hopi, Apache, and Pueblo nations held more of their homelands — the Navajo Nation today is larger than West Virginia, with its own government, police, courts, and university. Alaska glows because more than two hundred Native villages never left their land at all. Now the word that matters: these are <b>nations</b>, not neighborhoods. They sign treaties, run governments, and hold rights that are older than the United States and still legally alive — courts still rule on promises made two centuries ago. Native America today reawakens languages one classroom at a time, runs hospitals and colleges, and is growing: ten million Americans and rising claim Native ancestry. Every other button on this map is a story of arriving. This one is the story of being here all along — and still being here. Present tense is the whole point.",
+  card:"The first peoples were not a stream into somebody else's river. <b>For fifteen thousand years, they were the river.</b> This map shows where their nations are strong today — and why Oklahoma is so full of nations that started somewhere else. Their story is told properly in <a class='xref' data-go='story:0'>Three Stories of Their Own</a>. It does not end in the past tense.",
+  more:"Read this map like a detective. Oklahoma glows because the United States government marched dozens of nations there at gunpoint in the 1830s — the Trail of Tears was one of those marches (<a class='xref' data-go='mark:1834'>“the Trail of Tears”</a> and <a class='xref' data-go='story:0'>their own story</a> tell it plainly). The Southwest glows because the Navajo, Hopi, Apache, and Pueblo nations held more of their homelands — the Navajo Nation today is larger than West Virginia, with its own government, police, courts, and university. Alaska glows because more than two hundred Native villages never left their land at all. Now the word that matters: these are <b>nations</b>, not neighborhoods. They sign treaties, run governments, and hold rights that are older than the United States and still legally alive — courts still rule on promises made two centuries ago. Native America today reawakens languages one classroom at a time, runs hospitals and colleges, and is growing: ten million Americans and rising claim Native ancestry. Every other button on this map is a story of arriving. This one is the story of being here all along — and still being here. Present tense is the whole point.",
   facets:{ labels:{a:"How long they've been here", b:"What was taken", c:"What survived", d:"What's true now"},
-    a:"At least 15,000 years — Part 2's long line is mostly their line.",
+    a:"At least 15,000 years — <a class='xref' data-go='sec:timepart'>the fifteen-thousand-year line</a> is mostly their line.",
     b:"Nearly everything: land, lives, children sent to boarding schools meant to erase their languages.",
     c:"The nations themselves — governments, treaties, languages now being reawakened.",
     d:"574 nations, present tense, growing. Not history. Neighbors." },
-  x:"Part 2's deep timeline · ◇1830s · Part 4, told in full." },
+  x:'<a class="xref" data-go="sec:timepart">the fifteen-thousand-year line</a> · <a class="xref" data-go="mark:1834">“the Trail of Tears”</a> · <a class="xref" data-go="story:0">their story, told in full</a>' },
 
 afam:{ name:"African American", cat:"forced", chip:"African American",
   pop:"About 47 million Americans.",
@@ -2523,14 +2545,14 @@ afam:{ name:"African American", cat:"forced", chip:"African American",
   w:{MS:5,LA:5,AL:5,GA:5,SC:5,NC:4,VA:4,MD:5,TN:4,TX:4,FL:4,NY:4,IL:4,MI:4,PA:3,OH:3,CA:3,DE:4,DC:5,AR:4,NJ:3},
   dots:[[-87.62,41.83,"the South Side — where the trains arrived"],[-83.05,42.33,"Detroit"],[-73.94,40.81,"Harlem"],[-84.39,33.75,"Atlanta — the river runs back south"]],
   gmArrows:true,
-  card:"This stream was forced. About 388,000 people were carried here in chains, and their descendants — 47 million Americans — built, fought, and sang this country into what it is. The map shows their whole epic: the Southern belt where bondage held them, the northern cities <b>six million reached by train</b> in the Great Migration, and Atlanta, where the river now runs back home. Part 4 tells this story with the room it deserves.",
-  more:"Three chapters live on this one map. <b>The belt:</b> the deep South glows because that is where slavery held people for 246 years, and where most Black Americans' roots run deepest. The world-map highlight above shows West and Central Africa — where the forced stream began — but look at what it can't show: <i>which</i> village, <i>which</i> nation, <i>which</i> family. The slave trade destroyed those records on purpose. Most African Americans cannot point to their spot on the old-world map the way most other Americans can. That missing arrow is not a gap in this atlas. It is evidence of the crime (Part 4 explains). <b>The trains:</b> between 1910 and 1970, six million Black Southerners boarded northbound trains out of the Jim Crow South — one of the greatest migrations within any country in the recorded era. The arrows on the US map trace it: Mississippi to Chicago's South Side, Georgia to Harlem, Alabama to Detroit, Louisiana and Texas to Los Angeles and Oakland. They packed suitcases and fried chicken for the ride (dining cars wouldn't serve them) and got off into a new world that was cold, crowded — and theirs to remake. Harlem's poets, Chicago's blues, Detroit's Motown, and a fair share of everything America sounds like came out of those train cars. <b>The return:</b> since 1990, the current has reversed — more Black Americans now move South than North, to Atlanta above all. Rivers can turn around. This one earned the right.",
+  card:"This stream was forced. About 388,000 people were carried here in chains, and their descendants — 47 million Americans — built, fought, and sang this country into what it is. The map shows their whole epic: the Southern belt where bondage held them, the northern cities <b>six million reached by train</b> in <a class='xref' data-go='mark:1935'>the Great Migration</a>, and Atlanta, where the river now runs back home. <a class='xref' data-go='story:1'>Their own story</a> is told with the room it deserves.",
+  more:"Three chapters live on this one map. <b>The belt:</b> the deep South glows because that is where slavery held people for 246 years, and where most Black Americans' roots run deepest. The world-map highlight above shows West and Central Africa — where the forced stream began — but look at what it can't show: <i>which</i> village, <i>which</i> nation, <i>which</i> family. The slave trade destroyed those records on purpose. Most African Americans cannot point to their spot on the old-world map the way most other Americans can. That missing arrow is not a gap in this atlas. It is evidence of the crime (<a class='xref' data-go='story:1:What was stolen twice'>the forced stream’s own story</a> explains). <b>The trains:</b> between 1910 and 1970, six million Black Southerners boarded northbound trains out of the Jim Crow South — one of the greatest migrations within any country in the recorded era. The arrows on the US map trace it: Mississippi to Chicago's South Side, Georgia to Harlem, Alabama to Detroit, Louisiana and Texas to Los Angeles and Oakland. They packed suitcases and fried chicken for the ride (dining cars wouldn't serve them) and got off into a new world that was cold, crowded — and theirs to remake. Harlem's poets, Chicago's blues, Detroit's Motown, and a fair share of everything America sounds like came out of those train cars. <b>The return:</b> since 1990, the current has reversed — more Black Americans now move South than North, to Atlanta above all. Rivers can turn around. This one earned the right.",
   facets:{ labels:{a:"How they came", b:"What was done", c:"How they fought", d:"What they built"},
     a:"In chains — the only stream that chose nothing about its journey.",
     b:"246 years of bondage; then a century of Jim Crow; and the erasure of every record of home.",
     c:"From the first ship onward — escape, court, pulpit, ballot, train ticket, movement.",
     d:"The music, the faith, the freedom-law of the whole country — and modern American culture's beating heart." },
-  x:"Part 2, marks ② ⑨ ⑩ ⑭ and ◇1808 · Part 4, told in full." },
+  x:'<a class="xref" data-go="mark:1619">“1619: the forced stream arrives”</a> · <a class="xref" data-go="mark:1863">“the Civil War”</a> · <a class="xref" data-go="mark:1877">“Jim Crow begins”</a> · <a class="xref" data-go="mark:1935">“the Great Migration”</a> · <a class="xref" data-go="mark:1808">“1808: the trade banned, slavery not”</a> · <a class="xref" data-go="story:1">their story, told in full</a>' },
 
 mexam:{ name:"Mexican Americans", cat:"amer", chip:"Mexican Americans",
   pop:"The oldest Mexican American families never crossed anything — about 100,000 people were living on this land when the border moved across them in 1848.",
@@ -2540,13 +2562,13 @@ mexam:{ name:"Mexican Americans", cat:"amer", chip:"Mexican Americans",
   w:{CA:5,TX:5,AZ:5,NM:5,NV:4,CO:4,UT:3},
   dots:[[-105.94,35.69,"Santa Fe — older than the United States"],[-98.49,29.42,"San Antonio"],[-106.49,31.76,"El Paso — a border through one city"],[-118.17,34.02,"East LA"]],
   card:"Every other button tells about people moving to a country. This one tells about <b>a country moving across people.</b> In 1848 the United States took nearly half of Mexico in a war. About 100,000 Mexicans were living there. They didn't move an inch — one morning they simply woke up in a different country. The outlined land on the map below is what moved.",
-  more:"Here is the story, plainly. In 1846 the United States invaded Mexico — over Texas, over land, over a belief of that era called “Manifest Destiny,” the idea that America was <i>meant</i> to stretch to the Pacific. America won, and in the peace treaty of 1848 it took the land that is now California, Nevada, Utah, and much of Arizona, New Mexico, and Colorado. (Texas had been taken earlier.) The treaty promised the Mexicans living there full rights as American citizens. The promise was kept thinly: within a generation, American courts took much of their land — courts run in English, with no lawyer provided. And “Mexican” came to be treated as a foreign thing to be, on land where their names were older than the flag. Hold Santa Fe in your mind: Spanish-speaking families have lived there continuously since 1610. When somebody's great-grandparents crossed in 1990 and somebody else's never crossed at all because the border crossed <i>them</i> in 1848 — both are Mexican American, and the second kind is older on this land than the United States itself. That is why this button exists apart from the Mexico country card: migration is one story; <b>annexation</b> — a border swallowing a people — is another. Puerto Rico's button tells annexation's island variant. And when today's argument treats every Mexican-sounding name as a newcomer, you now know exactly how wrong the map of time proves that. Some of those names were here first.",
+  more:"Here is the story, plainly. In 1846 the United States invaded Mexico — over Texas, over land, over a belief of that era called “Manifest Destiny,” the idea that America was <i>meant</i> to stretch to the Pacific. America won, and in the peace treaty of 1848 it took the land that is now California, Nevada, Utah, and much of Arizona, New Mexico, and Colorado. (Texas had been taken earlier.) The treaty promised the Mexicans living there full rights as American citizens. The promise was kept thinly: within a generation, American courts took much of their land — courts run in English, with no lawyer provided. And “Mexican” came to be treated as a foreign thing to be, on land where their names were older than the flag. Hold Santa Fe in your mind: Spanish-speaking families have lived there continuously since 1610. When somebody's great-grandparents crossed in 1990 and somebody else's never crossed at all because the border crossed <i>them</i> in 1848 — both are Mexican American, and the second kind is older on this land than the United States itself. That is why this button exists apart from <a class='xref' data-go='origin:mexico'>the Mexico country card</a>: migration is one story; <b>annexation</b> — a border swallowing a people — is another. <a class='xref' data-go='special:pr'>Puerto Rico’s button</a> tells annexation’s island variant. And when today's argument treats every Mexican-sounding name as a newcomer, you now know exactly how wrong the map of time proves that. Some of those names were here first.",
   facets:{ labels:{a:"How they became American", b:"What was promised", c:"What actually happened", d:"What's true now"},
     a:"The border moved across them in 1848. Nobody packed a bag.",
     b:"The treaty promised full citizenship and their lands respected.",
     c:"Courts and settlers took much of the land within a generation; the promise ran thin.",
     d:"The Southwest's oldest non-Native families — woven with every later wave into one people." },
-  x:"Part 2, mark ⑧ · Part 4, the annexation story in full." },
+  x:'<a class="xref" data-go="mark:1848">“1848: the border crosses the people”</a> · <a class="xref" data-go="story:2">the border-crossed-them story, in full</a>' },
 
 pr:{ name:"Puerto Rico", cat:"amer", chip:"Puerto Rico",
   pop:"About 5.9 million Puerto Ricans live in the fifty states — more than on the island itself (3.2 million).",
@@ -2554,14 +2576,14 @@ pr:{ name:"Puerto Rico", cat:"amer", chip:"Puerto Rico",
   wslugs:[], arcs:[], prArrow:true,
   w:{NY:5,FL:5,NJ:4,PA:4,CT:4,MA:3,IL:2,OH:2},
   dots:[[-73.92,40.80,"East Harlem — El Barrio"],[-81.38,28.54,"Orlando — the new capital, after María"],[-75.16,39.95,"Philadelphia"],[-72.69,41.76,"Hartford"]],
-  card:"Nobody in this stream ever immigrated. In 1898 the flag crossed the island; in 1917 a law made every Puerto Rican a US citizen. So when half a million people flew to New York in the 1950s, they were <b>citizens moving within America</b> — the same kind of journey as the Great Migration, just with an ocean in it.",
-  more:"Puerto Rico became American territory in 1898, when the United States beat Spain in a war and took its islands (◇1898 in Part 2 — Hawai‘i was annexed the same year, a third variant of the border-moves story). In 1917, Congress made all Puerto Ricans US citizens by law. Citizens — but the island is a territory, not a state: its people can be drafted into American wars, but can't vote for President from the island, and their one member of Congress can't vote either. That in-between status is over a century old and is its own ongoing American argument. What's beyond argument is the movement: Puerto Ricans fly to the mainland as freely as Texans drive to Ohio, because it is the same kind of trip — <b>migration inside America, not immigration to it.</b> The 1950s brought the great wave: half a million people, the first great migration by airplane anywhere, landing in East Harlem — El Barrio — and remaking New York with salsa (the music was practically invented there, by Puerto Rican New Yorkers), with bodegas, with two languages braided into one city voice. Philadelphia and Hartford grew their own barrios. Then 2017: Hurricane María devastated the island, and the newest surge made Orlando the new mainland capital. And notice the map itself: this atlas's US map shows the fifty states, so the island sits off its southeast corner, unmapped. Being American and overlooked at once — that has been Puerto Rico's whole experience, right down to the maps.",
+  card:"Nobody in this stream ever immigrated. In 1898 the flag crossed the island; in 1917 a law made every Puerto Rican a US citizen. So when half a million people flew to New York in the 1950s, they were <b>citizens moving within America</b> — the same kind of journey as <a class='xref' data-go='mark:1935'>the Great Migration</a>, just with an ocean in it.",
+  more:"Puerto Rico became American territory in 1898, when the United States beat Spain in a war and took its islands (<a class='xref' data-go='mark:1898'>“1898: the flag sails”</a> — Hawai‘i was annexed the same year, a third variant of the border-moves story). In 1917, Congress made all Puerto Ricans US citizens by law. Citizens — but the island is a territory, not a state: its people can be drafted into American wars, but can't vote for President from the island, and their one member of Congress can't vote either. That in-between status is over a century old and is its own ongoing American argument. What's beyond argument is the movement: Puerto Ricans fly to the mainland as freely as Texans drive to Ohio, because it is the same kind of trip — <b>migration inside America, not immigration to it.</b> The 1950s brought the great wave: half a million people, the first great migration by airplane anywhere, landing in East Harlem — El Barrio — and remaking New York with salsa (the music was practically invented there, by Puerto Rican New Yorkers), with bodegas, with two languages braided into one city voice. Philadelphia and Hartford grew their own barrios. Then 2017: Hurricane María devastated the island, and the newest surge made Orlando the new mainland capital. And notice the map itself: this atlas's US map shows the fifty states, so the island sits off its southeast corner, unmapped. Being American and overlooked at once — that has been Puerto Rico's whole experience, right down to the maps.",
   facets:{ labels:{a:"How they became American", b:"What that means", c:"How they moved", d:"What they built"},
     a:"The flag arrived in 1898; citizenship arrived by law in 1917. Nobody applied.",
     b:"Citizens on a territory: draftable, taxed in part, but no vote for President from the island.",
     c:"Migration, not immigration — the first great airborne migration, San Juan to El Barrio.",
     d:"Salsa, El Barrio, and now Orlando — Puerto Rican America is its own mainland nation-within." },
-  x:"Part 2, ◇1898 · Part 4, the annexation family of stories." },
+  x:'<a class="xref" data-go="mark:1898">“1898: the flag sails”</a> · <a class="xref" data-go="story:2">the border-crossed-them story</a>' },
 
 jewish:{ name:"The Jewish streams", cat:"see", chip:"The Jewish streams",
   pop:"About 7½ million American Jews (community studies — the Census doesn't ask about religion).",
@@ -2570,14 +2592,14 @@ jewish:{ name:"The Jewish streams", cat:"see", chip:"The Jewish streams",
   arcs:[[28.7,50.3],[13.4,52.5],[37.6,55.75],[51.4,35.7],[44.4,33.3],[-7.6,33.6]],
   w:{NY:5,NJ:4,CA:4,FL:4,MA:3,IL:3,PA:3,MD:3,CT:3},
   dots:[[-73.97,40.75,"New York — most Jewish city outside Israel"],[-118.42,34.06,"Los Angeles & Tehrangeles"],[-80.14,26.12,"South Florida"],[-73.96,40.58,"Brighton Beach — the Soviet wave"]],
-  card:"Not one stream — <b>at least six</b>, from a dozen countries across 180 years, which is why this button lights up half the world map. German Jews before the Civil War. The huge wave from the Pale of Settlement. The refugees America mostly turned away in the 1930s. Soviet Jews. Iranian Jews. Israelis. Part 5 follows one family through <i>three</i> of these streams at once.",
-  more:"Take them in order. <b>1840s:</b> German Jews came with the German wave, peddled and prospered, and built the first big American Jewish world. <b>1880–1924:</b> the flood — two million Jews from the Pale of Settlement, the western region of the Russian Empire where Jewish families were forced to live (mostly today's Ukraine, Belarus, Lithuania, Poland — the ships' clerks just wrote “Russia”). They fled poverty and pogroms — organized mob attacks on Jewish towns, with the police looking away — and filled the Lower East Side with sweatshops, unions, theaters, and arguments. <b>1930s:</b> the stream America refused: as Nazi Germany closed in on Europe's Jews, the 1924 quota wall stayed up, ships were turned away, and most who begged for visas never got them (Part 2's hardest card, ◇1938–41, tells it straight). <b>1970s–90s:</b> the Soviet Jews — refuseniks bargained out of the USSR family by family, building Brighton Beach. <b>1979:</b> the Mizrahi stream — Middle Eastern Jews, whose communities in Iraq, Egypt, Yemen, Morocco, and finally Iran closed one by one across thirty years, with the Iranian exodus landing largely in Los Angeles: Tehrangeles. <b>Plus Israelis</b>, the stream that loops. What they met here: quotas keeping Jews out of universities, clubs, and neighborhoods deep into the 1950s. How they pushed in: law books, medical schools, union halls, punchlines, and stubborn excellence. Every facet of this card is somebody's grandmother. Three of them are in Part 5.",
+  card:"Not one stream — <b>at least six</b>, from a dozen countries across 180 years, which is why this button lights up half the world map. German Jews before the Civil War. The huge wave from the Pale of Settlement. The refugees America mostly turned away in the 1930s. Soviet Jews. Iranian Jews. Israelis. <a class='xref' data-go='sec:family'>The family maps</a> follow one family through <i>several</i> of these streams at once.",
+  more:"Take them in order. <b>1840s:</b> German Jews came with the German wave, peddled and prospered, and built the first big American Jewish world. <b>1880–1924:</b> the flood — two million Jews from the Pale of Settlement, the western region of the Russian Empire where Jewish families were forced to live (mostly today's Ukraine, Belarus, Lithuania, Poland — the ships' clerks just wrote “Russia”). They fled poverty and pogroms — organized mob attacks on Jewish towns, with the police looking away — and filled the Lower East Side with sweatshops, unions, theaters, and arguments. <b>1930s:</b> the stream America refused: as Nazi Germany closed in on Europe's Jews, the 1924 quota wall stayed up, ships were turned away, and most who begged for visas never got them (the atlas’s hardest card, <a class='xref' data-go='mark:1939'>“refuge denied, 1938–41”</a>, tells it straight). <b>1970s–90s:</b> the Soviet Jews — refuseniks bargained out of the USSR family by family, building Brighton Beach. <b>1979:</b> the Mizrahi stream — Middle Eastern Jews, whose communities in Iraq, Egypt, Yemen, Morocco, and finally Iran closed one by one across thirty years, with the Iranian exodus landing largely in Los Angeles: Tehrangeles. <b>Plus Israelis</b>, the stream that loops. What they met here: quotas keeping Jews out of universities, clubs, and neighborhoods deep into the 1950s. How they pushed in: law books, medical schools, union halls, punchlines, and stubborn excellence. Every facet of this card is somebody's grandmother. Three of them are in <a class='xref' data-go='sec:family'>the family maps</a>.",
   facets:{ left:"Pogroms, quotas, revolutions, and doors closing across two continents and 180 years.",
     met:"University quotas, restricted neighborhoods — and in the 1930s, a shut gate when it mattered most.",
     pushed:"Law, medicine, labor, letters, comedy — excellence as a crowbar.",
-    ground:"A family arriving from London in 1998 walked on a century of it. Part 5 shows exactly how." },
+    ground:"A family arriving from London in 1998 walked on a century of it. <a class='xref' data-go='sec:family'>The family maps</a> show exactly how." },
   cx:"Population and geography from community studies (Brandeis AJPP), not the Census — a different kind of source, flagged honestly.",
-  x:"Part 2, marks ⑫ ⑬ ⑱ and ◇1938–41 · Part 5." }
+  x:'<a class="xref" data-go="mark:1900">“the Ellis Island wave”</a> · <a class="xref" data-go="mark:1924">“1924: the gate nearly closes”</a> · <a class="xref" data-go="mark:1981">“the Iranian Jews”</a> · <a class="xref" data-go="mark:1939">“refuge denied, 1938–41”</a> · <a class="xref" data-go="sec:family">the family maps</a>' }
 };
 
 </script>
@@ -2902,7 +2924,8 @@ const fmtPeople = n => {
     document.getElementById("oc-title").innerHTML = (entry.eras||[]).join(" · ") || "the stream";
     const body = document.getElementById("oc-body");
     body.innerHTML = (entry.card||"") +
-      `<span class="cx">${entry.pop||""}${entry.x? " · "+entry.x : ""}${entry.cx? " · "+entry.cx:""}${entry.thin? "" : " · shading is provisional (see footer)"}</span>` +
+      `<span class="cx">${entry.pop||""}${entry.cx? " · "+entry.cx:""}${entry.thin? "" : " · shading is provisional (see footer)"}</span>` +
+      (entry.x ? `<div class="oc-links"><span class="oc-links-label">Travel from here:</span> ${entry.x}</div>` : "") +
       `<span class="oc-more-body" id="oc-more-body">${entry.more||""}</span>`;
     renderFacets(entry, color);
     const nav = document.getElementById("oc-nav");
@@ -3179,9 +3202,10 @@ rows.forEach(r=>{
 csvg.append("line").attr("x1",ML).attr("x2",VBW-MR).attr("y1",AXIS_Y+4).attr("y2",AXIS_Y+4)
   .attr("stroke","var(--ink)").attr("stroke-width",1.2);
 csvg.append("text").attr("x",x(1710)).attr("y",AXIS_Y+26)
-  .attr("font-family","Spectral").attr("font-style","italic").attr("font-size",12.5)
-  .attr("fill","var(--s-forced)")
-  .text("that thin red line is the forced stream at this chart's scale — the close-up below shows it honestly");
+  .attr("font-family","Fraunces").attr("font-weight",600).attr("font-size",13.5)
+  .attr("fill","var(--hi)").attr("cursor","pointer").attr("class","svg-signpost")
+  .text("that thin red line is the forced stream at this chart's scale — tap here to see the close-up that shows it honestly \u2193")
+  .on("click", ()=>{ const el=document.getElementById("colonialhead"); if(el&&typeof el.scrollIntoView==="function") el.scrollIntoView({behavior:"smooth",block:"start"}); });
 
 [
   {x:1852, y:yVol(3100), t:"the Irish & the Germans", anchor:"middle"},
@@ -3415,6 +3439,17 @@ ticks.forEach(e=>{
     .attr("fill","var(--paper)").attr("stroke","var(--ink-faint)").attr("stroke-width",2);
   g.on("click", function(){ renderStory(e); markSel(this); d3.select(this).classed("visited",true); });
 });
+
+/* V2.5 teleport target: jump to a timeline mark by its event year, as if tapped */
+window.__showMark = function(year){
+  let node = null;
+  rsvg.selectAll(".gmk").each(function(){ if(this.__ev && this.__ev.y === year) node = this; });
+  if(!node) return false;
+  const st = document.getElementById("story");
+  if(st && typeof st.scrollIntoView === "function") st.scrollIntoView({behavior:"smooth", block:"center"});
+  node.dispatchEvent(new MouseEvent("click", {bubbles:true}));
+  return true;
+};
 document.getElementById("st-prev").onclick = ()=>{
   if(!current) return;
   let idx = anchors.indexOf(current);
@@ -3480,25 +3515,31 @@ legend2.appendChild(fit);
   const P = ll => proj(ll);
   const NYC=P([-74.0,40.71]), LON=P([-0.13,51.51]), VIE=P([16.37,48.21]),
         UKR=P([30.5,49.4]), ABA=P([48.30,30.34]), ISR=P([34.85,31.9]),
-        ISF=P([51.68,32.65]), LAX=P([-118.24,34.05]), SOC=P([-117.8,33.7]);
+        ISF=P([51.68,32.65]), LAX=P([-118.24,34.05]), SOC=P([-117.8,33.7]),
+        CZE=P([25.94,48.29]), GAL=P([24.03,49.84]), ROM=P([26.6,46.5]),
+        CHT=P([-85.31,35.05]), MYS=P([-40,36.5]);
 
   const FAM = [
-   {id:"jm", label:"Judi & Michael's grandparents", color:"#d49a36", era:"1880s–1900s",
-    segs:[[UKR,NYC]],
-    title:"From the Pale of Settlement to the Lower East Side",
-    body:"Judi and Michael are Yaël's grandma and grandpa — and this stream is how their family became American. Their grandparents (Yaël's great-great-grandparents) left what is now Ukraine: the Pale of Settlement, where the law penned Jewish families in and pogroms burned their towns (Part 2, mark ⑫). They sailed into Ellis Island with the great wave. Their children — Judi and Michael's parents, Yaël's great-grandparents — grew up in Lower East Side tenements, in the exact streets and the exact generation that did the hardest work of the Jewish American story. <b>That's how close the Ellis Island story is: it's Grandma and Grandpa's own grandparents.</b> Not ancient history. Family."},
+   {id:"mg", label:"Michael's grandparents", color:"#d49a36", era:"by ~1896 – 1900s",
+    segs:[[CZE,NYC],[GAL,NYC],[ROM,NYC]],
+    title:"Michael's grandparents: three doors, one street",
+    body:"Michael is Yaël's grandpa, and his family reached America through <b>three different doors</b>. His mother Rachel's parents, Abraham and Rebecca Pasternak, came from <b>Czernowitz</b> — then Austria, now Ukraine — a city so full of Jewish life it was nicknamed <i>Jerusalem on the Prut</i>. They arrived married, by the mid-1890s — the front edge of the great wave — and every one of their children, Rachel included, was born in a Lower East Side tenement. His father David's father, Hyman Geller, was born in 1889 in the same empire's eastern Jewish heartlands — the exact town is a family mystery still being chased. And David's mother, <b>Mollie Schwartz, came from Romania</b> — a kingdom that refused to let Jews be citizens at all: by 1900 it had granted citizenship to exactly <b>85</b> of its quarter-million Jews. In those same years, some Romanian Jews became famous for leaving <i>on foot</i> — walking companies called <b>fusgeyers</b>, who paid their way across Europe by putting on plays. Three doors, one street: the Lower East Side, in the exact generation that did the hardest work of the Jewish American story (the timeline card <a class='xref' data-go='mark:1900'>“The great wave: Ellis Island”</a> is this family's chapter). <b>That's how close the Ellis Island story is: it's Grandpa Michael's own grandparents.</b> Not ancient history. Family."},
+   {id:"jg", label:"Judi's grandparents", color:"#3f7f8f", era:"1890s? – 1917",
+    segs:[[MYS,CHT],[CHT,NYC],[UKR,NYC]], dash:[0],
+    title:"Judi's grandparents: a mystery in Tennessee",
+    body:"Judi is Yaël's grandma, and her side carries two stories — one the family believes, and one nobody knows. Her mother, Celia Cohen, was born on the Lower East Side around 1916; Celia's mother Sarah is <i>believed</i> to have come through Ellis Island from the <b>Pale of Settlement</b> — the Russian lands where the law penned Jewish families in. Believed, not documented: families don't always write things down, and this atlas says so honestly. Her father, Maurice Weinstein, begins with a genuine surprise: he was born in <b>Chattanooga, Tennessee, in 1917</b> — and nobody knows how his family got there. Maybe they were German Jews of the earlier stream, who settled across the South before the Civil War. Maybe they were Ellis Island arrivals steered inland — a New York office did exactly that for 79,000 people, and its records reach Chattanooga. The dashed arc on the map is drawn honestly: <b>a mystery stream is a real stream.</b> What is certain: Maurice made his own migration, north to New York, where he met Celia — arrival is never the end of movement. They raised Judi in Queens, where a Yiddish-speaking grandparent made sure the old language reached her ears."},
    {id:"henry", label:"Henry", color:"#1f5c8a", era:"1938", refugee:true, out:true,
     segs:[[VIE,LON]],
     title:"Henry: Vienna → London, age 14, alone",
-    body:"Henry was Dan's father — Yaël's grandfather. He was born in Vienna, and in 1938, when the Nazis took Austria, his parents put him on a <b>Kindertransport</b> train: Britain's program that carried about 10,000 Jewish children to safety. He was fourteen, and he traveled alone. America ran no such program — its quota wall stayed up (Part 2, ◇1938–41; that hard card is this family's card). Henry built his life in Britain and later in Canada, and never lived in America: <b>his stream reaches the river only through his son.</b> The family lost people to the Shoah — the Holocaust — among them the great-grandmother whose name Yaël carries as her middle name."},
+    body:"Henry was Dan's father — Yaël's grandfather. He was born in Vienna, and in 1938, when the Nazis took Austria, his parents put him on a <b>Kindertransport</b> train: Britain's program that carried about 10,000 Jewish children to safety. He was fourteen, and he traveled alone. America ran no such program — its quota wall stayed up (the timeline card <a class='xref' data-go='mark:1939'>“Refuge denied: the doors stay shut”</a> is this family's card). Henry built his life in Britain and later in Canada, and never lived in America: <b>his stream reaches the river only through his son.</b> The family lost people to the Shoah — the Holocaust — among them the great-grandmother whose name Yaël carries as her middle name."},
    {id:"ofra", label:"Ofra", color:"#9c6b2f", era:"1934 → 1950 → 1960", out:true,
     segs:[[ABA,ISR],[ISR,LON]],
     title:"Ofra: Abadan → Israel → London",
-    body:"Ofra is Dan's mother — Yaël's grandmother. She was born in Abadan, Iran, in 1934, into one of the oldest Jewish communities on earth — with family threads running back to Isfahan, to Basra, even to Odessa. Her family moved to Israel in 1950, in the very years Jewish life was closing down across the Middle East (Part 2, mark ⑱, tells that bigger story). In 1960 she moved to London — where an Iranian Jewish young woman met a Viennese refugee. <b>Two utterly different Jewish streams, meeting in a third country.</b> She never lived in America either; she lives in Toronto now. Her stream, too, reaches the river through her son."},
+    body:"Ofra is Dan's mother — Yaël's grandmother. She was born in Abadan, Iran, in 1934, into one of the oldest Jewish communities on earth — with family threads running back to Isfahan, to Basra, even to Odessa. But if you asked who Ofra <i>is</i>, the truest answer is a <b>Persian-born Israeli</b>. Around 1950 — in the very years Jewish life was closing down across the Middle East (the timeline card <a class='xref' data-go='mark:1981'>“The Iranian Jews: an old community finds a new city”</a> tells that bigger story) — her whole extended family on her mother's side moved together to Israel, all at once. Israel is where she came of age; Hebrew is effectively her first language; Persia is where she's <i>from</i>, and Israeli is what she <i>became</i>. In 1960 she moved to London — where a Persian-born Israeli met a Viennese refugee. <b>Two utterly different Jewish streams, meeting in a third country.</b> She never lived in America either; she lives in Toronto now. Her stream, too, reaches the river through her son."},
    {id:"cousins", label:"The LA cousins", color:"#8a4a62", era:"1979",
     segs:[[ISF,LAX]],
     title:"Isfahan → Los Angeles, 1979",
-    body:"The wider Isfahani family stayed in Iran until the revolution — then left all at once, in the last chapter of the Middle Eastern Jewish story (Part 2, mark ⑱). Three of Ofra's first cousins landed in Los Angeles, in the community everyone calls <b>Tehrangeles</b>. Which means: now that this family lives in Southern California, Yaël has Iranian Jewish family <i>close by</i> — for the first time ever on Dan's side. When the Iran card in Part 1 mentions Tehrangeles, it isn't abstract. It's people she can visit."},
+    body:"The Isfahani family is <b>Ofra's father's side</b> — a distinct branch, and the one that stayed culturally Persian in a way Ofra herself did not: they kept Farsi, and they celebrate Nowruz, the Persian new year. They stayed in Iran until the revolution — then left all at once, in the last chapter of the Middle Eastern Jewish story (the timeline card <a class='xref' data-go='mark:1981'>“The Iranian Jews: an old community finds a new city”</a>). Three of Ofra's first cousins landed in Los Angeles, in the community everyone calls <b>Tehrangeles</b>. Which means: now that this family lives in Southern California, Yaël has Iranian Jewish family <i>close by</i> — for the first time ever on Dan's side. When the <a class='xref' data-go='origin:iran'>Iran card on the Map of Now</a> mentions Nowruz on the boulevards of Tehrangeles, it isn't abstract. It's people she can visit — two branches of one family, carrying two cultures."},
    {id:"dan", label:"Dan", color:"#2f7d5b", era:"1998",
     segs:[[LON,NYC]],
     title:"Dan: London → New York, 1998",
@@ -3506,17 +3547,18 @@ legend2.appendChild(fit);
    {id:"yael", label:"Yaël", color:"#b14a30", era:"2017", star:true,
     segs:[[NYC,SOC]],
     title:"Born in Manhattan — where the streams meet",
-    body:"Every stream on this map — the Pale, Vienna, Abadan, Isfahan, London — meets at one point: <b>a girl born in Manhattan in 2017.</b> Then she made her own small internal migration, Brooklyn to Southern California, the way Americans always have (Part 4 tells about the greatest of the internal migrations). One family, five sources, one river. When Yaël reads this atlas, she isn't reading about other people."}
+    body:"Every stream on this map — Czernowitz, Romania, a Tennessee mystery, Vienna, Abadan, Isfahan, London — meets at one point: <b>a girl born in Manhattan in 2017.</b> Then she made her own small internal migration, Brooklyn to Southern California, the way Americans always have (<a class='xref' data-go='story:1:The trains'>the African American story tells the greatest of these internal migrations</a>). One family, many sources, one river. When Yaël reads this atlas, she isn't reading about other people."}
   ];
 
   const arcsG = fsvg.append("g");
   FAM.forEach(f=>{
-    f.paths = f.segs.map(seg=>{
+    f.paths = f.segs.map((seg,i)=>{
+      const dashed = f.refugee || (f.dash||[]).includes(i);
       const n = arcsG.append("path")
-        .attr("class","fam-arc"+(f.refugee?" refugee":""))
+        .attr("class","fam-arc"+(f.refugee?" refugee":"")+((f.dash||[]).includes(i)?" mystery":""))
         .attr("d", arcPath(seg[0],seg[1],-0.16))
         .attr("stroke", f.color).node();
-      if(!f.refugee) setTimeout(()=>drawIn(n, 900), 150);
+      if(!dashed) setTimeout(()=>drawIn(n, 900), 150);
       return n;
     });
     const end = f.segs[f.segs.length-1][1];
@@ -3534,8 +3576,8 @@ legend2.appendChild(fit);
 
   const chips = document.getElementById("famchips");
   const DEFAULT_CARD = {
-    era:" ", title:"One family, five streams",
-    body:"Tap a name above the map. Every stream in this family is one you've already met in this atlas — the Ellis Island wave, the doors that closed in 1938, the Mizrahi journeys, the held ground of 1998. They all meet at one point: a girl born in Manhattan."
+    era:" ", title:"One family, seven streams",
+    body:"Tap a name above the map. Every stream in this family is one you've met in this atlas — <a class='xref' data-go='mark:1900'>the Ellis Island wave</a>, a Tennessee mystery, <a class='xref' data-go='mark:1939'>the doors that closed in 1938</a>, <a class='xref' data-go='mark:1981'>the Mizrahi journeys</a>, the held ground of 1998. They all meet at one point: a girl born in Manhattan."
   };
   function showAll(){
     FAM.forEach(g=>{
@@ -3549,7 +3591,7 @@ legend2.appendChild(fit);
     document.getElementById("fc-body").innerHTML = DEFAULT_CARD.body;
   }
   function activate(f){
-    f.paths.forEach(p=>{ if(!p.classList.contains("refugee")) drawIn(p, 650); });
+    f.paths.forEach(p=>{ if(!p.classList.contains("refugee") && !p.classList.contains("mystery")) drawIn(p, 650); });
     FAM.forEach(g=>{
       g.paths.forEach(p=>p.classList.toggle("on", g===f));
       g.endNode.classList.toggle("on", g===f);
@@ -3628,7 +3670,7 @@ legend2.appendChild(fit);
     streams.push({from:mid, label:"we don't know — a mystery stream, "+era, color:"#8a7f6d", mystery:true});
     redraw();
     document.getElementById("bd-caption").innerHTML =
-      "A mystery stream is a <b>real</b> stream — for some families the not-knowing is itself part of their American story (Part 4 explains one deep reason why). It belongs on the map.";
+      "A mystery stream is a <b>real</b> stream — for some families the not-knowing is itself part of their American story (<a class='xref' data-go='story:1:What was stolen twice'>the African American story explains why most of those families cannot trace their stream to its source</a>). It belongs on the map.";
   };
   document.getElementById("bd-undo").onclick = ()=>{ streams.pop(); redraw(); };
   document.getElementById("bd-clear").onclick = ()=>{ streams.length=0; redraw();
@@ -3648,6 +3690,63 @@ legend2.appendChild(fit);
 })();
 
 })();
+
+
+/* ================= V2.5 — reference-as-teleport router ================= */
+/* __openStory(idx, sectTitle): open one of the three Part-4 story cards
+   (0 = Native nations, 1 = African American, 2 = the border crossed the people),
+   revealing the chapter chain down to the named .os-h section if given. */
+window.__openStory = function(idx, sectTitle){
+  const btns = [...document.querySelectorAll("#ownstories .xp-btn")];
+  const btn = btns[idx];
+  if(!btn) return false;
+  const body = btn.nextElementSibling;
+  if(!body.classList.contains("open")) btn.click();
+  const norm = t => (t||"").toLowerCase().replace(/\s+/g," ").trim();
+  const findSect = () => [...body.querySelectorAll(".os-sect")].find(sc => {
+    const h = sc.querySelector(".os-h");
+    return h && norm(h.textContent).indexOf(norm(sectTitle)) !== -1;
+  });
+  let target = sectTitle ? findSect() : null;
+  let guard = 0;
+  while(target && !target.classList.contains("shown") && guard++ < 30){
+    const nb = body.querySelector(".os-next");
+    if(!nb) break;
+    nb.click();
+    target = findSect();
+  }
+  const scrollEl = target || btn.closest("section") || btn;
+  if(typeof scrollEl.scrollIntoView === "function") scrollEl.scrollIntoView({behavior:"smooth", block:"start"});
+  return true;
+};
+
+/* one delegated handler: every a.xref is a door */
+document.addEventListener("click", function(ev){
+  const a = ev.target && ev.target.closest ? ev.target.closest("a.xref") : null;
+  if(!a) return;
+  ev.preventDefault();
+  const go = a.getAttribute("data-go") || "";
+  const i = go.indexOf(":");
+  const kind = i === -1 ? go : go.slice(0, i);
+  const arg = i === -1 ? "" : go.slice(i + 1);
+  const scrollTo = id => {
+    const el = document.getElementById(id);
+    if(el && typeof el.scrollIntoView === "function") el.scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  if(kind === "mark"){
+    if(!(window.__showMark && window.__showMark(+arg))) scrollTo("timepart");
+  } else if(kind === "sec"){
+    scrollTo(arg);
+  } else if(kind === "special" || kind === "origin"){
+    scrollTo("mapnow");
+    if(window.__selectOrigin) window.__selectOrigin(arg);
+  } else if(kind === "story"){
+    const j = arg.indexOf(":");
+    const idx = +(j === -1 ? arg : arg.slice(0, j));
+    const sect = j === -1 ? "" : arg.slice(j + 1);
+    if(!(window.__openStory && window.__openStory(idx, sect))) scrollTo("ownstories");
+  }
+});
 
 </script>
 </body>
