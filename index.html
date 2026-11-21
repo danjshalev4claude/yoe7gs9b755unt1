@@ -1461,7 +1461,7 @@ a.xref::after{content:" \2197";font-size:.78em;opacity:.65;}
         <h3 class="story-title" id="fc-title">One family, five streams</h3>
         <p class="story-body" id="fc-body">
           Tap a name above the map. Every stream in this family is one you've already met in this
-          atlas — <a class="xref" data-go="mark:1900">the Ellis Island wave</a>, a Tennessee mystery, <a class="xref" data-go="mark:1939">the doors that closed in 1938</a>, <a class="xref" data-go="mark:1981">the Mizrahi journeys</a>, the
+          atlas — <a class="xref" data-go="mark:1900">the Ellis Island wave</a>, the Pale itself by way of Tennessee, <a class="xref" data-go="mark:1939">the doors that closed in 1938</a>, <a class="xref" data-go="mark:1981">the Mizrahi journeys</a>, the
           held ground of 1998. They all meet at one point: a girl born in Manhattan.
         </p>
       </div>
@@ -3517,17 +3517,18 @@ legend2.appendChild(fit);
         UKR=P([30.5,49.4]), ABA=P([48.30,30.34]), ISR=P([34.85,31.9]),
         ISF=P([51.68,32.65]), LAX=P([-118.24,34.05]), SOC=P([-117.8,33.7]),
         CZE=P([25.94,48.29]), GAL=P([24.03,49.84]), ROM=P([26.6,46.5]),
+        SOR=P([28.30,48.16]), VIL=P([25.28,54.69]),
         CHT=P([-85.31,35.05]), MYS=P([-40,36.5]);
 
   const FAM = [
-   {id:"mg", label:"Michael's grandparents", color:"#d49a36", era:"by ~1896 – 1900s",
-    segs:[[CZE,NYC],[GAL,NYC],[ROM,NYC]],
+   {id:"mg", label:"Michael's grandparents", color:"#d49a36", era:"1895 – 1912",
+    segs:[[SOR,NYC],[GAL,NYC],[ROM,NYC]],
     title:"Michael's grandparents: three doors, one street",
-    body:"Michael is Yaël's grandpa, and his family reached America through <b>three different doors</b>. His mother Rachel's parents, Abraham and Rebecca Pasternak, came from <b>Czernowitz</b> — then Austria, now Ukraine — a city so full of Jewish life it was nicknamed <i>Jerusalem on the Prut</i>. They arrived married, by the mid-1890s — the front edge of the great wave — and every one of their children, Rachel included, was born in a Lower East Side tenement. His father David's father, Hyman Geller, was born in 1889 in the same empire's eastern Jewish heartlands — the exact town is a family mystery still being chased. And David's mother, <b>Mollie Schwartz, came from Romania</b> — a kingdom that refused to let Jews be citizens at all: by 1900 it had granted citizenship to exactly <b>85</b> of its quarter-million Jews. In those same years, some Romanian Jews became famous for leaving <i>on foot</i> — walking companies called <b>fusgeyers</b>, who paid their way across Europe by putting on plays. Three doors, one street: the Lower East Side, in the exact generation that did the hardest work of the Jewish American story (the timeline card <a class='xref' data-go='mark:1900'>“The great wave: Ellis Island”</a> is this family's chapter). <b>That's how close the Ellis Island story is: it's Grandpa Michael's own grandparents.</b> Not ancient history. Family."},
-   {id:"jg", label:"Judi's grandparents", color:"#3f7f8f", era:"1890s? – 1917",
-    segs:[[MYS,CHT],[CHT,NYC],[UKR,NYC]], dash:[0],
-    title:"Judi's grandparents: a mystery in Tennessee",
-    body:"Judi is Yaël's grandma, and her side carries two stories — one the family believes, and one nobody knows. Her mother, Celia Cohen, was born on the Lower East Side around 1916; Celia's mother Sarah is <i>believed</i> to have come through Ellis Island from the <b>Pale of Settlement</b> — the Russian lands where the law penned Jewish families in. Believed, not documented: families don't always write things down, and this atlas says so honestly. Her father, Maurice Weinstein, begins with a genuine surprise: he was born in <b>Chattanooga, Tennessee, in 1917</b> — and nobody knows how his family got there. Maybe they were German Jews of the earlier stream, who settled across the South before the Civil War. Maybe they were Ellis Island arrivals steered inland — a New York office did exactly that for 79,000 people, and its records reach Chattanooga. The dashed arc on the map is drawn honestly: <b>a mystery stream is a real stream.</b> What is certain: Maurice made his own migration, north to New York, where he met Celia — arrival is never the end of movement. They raised Judi in Queens, where a Yiddish-speaking grandparent made sure the old language reached her ears."},
+    body:"Michael is Yaël's grandpa, and his family reached America through <b>three different doors</b>. His mother Rachel's parents, Abraham and Rebecca Pasternak, came from <b>Soroca, in Bessarabia</b> — the Russian Empire's southwestern corner, on the Dniester river. Abraham, a tailor, went ahead alone in 1909. In 1912 Rebecca followed on a ship called the <i>Campanello</i> with her own mother and four children — a boy of about twelve in charge of the party — and they walked off the pier to Abraham's rooms on East 11th Street. The younger children, Rachel among them, were born in New York. His father David's father, Hyman Geller, was born in 1889 in <b>Galicia</b>, the Austrian Empire's crowded eastern Jewish heartland — the exact town is a family mystery still being chased. And David's mother, <b>Mollie Schwartz, came from Romania</b> — a kingdom that refused to let Jews be citizens at all: by 1900 it had granted citizenship to exactly <b>85</b> of its quarter-million Jews. Mollie's family carried her out when she was small, around 1895; a few years later, Romanian Jews became famous for leaving <i>on foot</i> — walking companies called <b>fusgeyers</b>, who paid their way across Europe by putting on plays. Same door, same country, a little earlier. Three doors, one street: the Lower East Side, in the exact generation that did the hardest work of the Jewish American story (the timeline card <a class='xref' data-go='mark:1900'>“The great wave: Ellis Island”</a> is this family's chapter). <b>That's how close the Ellis Island story is: it's Grandpa Michael's own grandparents.</b> Not ancient history. Family."},
+   {id:"jg", label:"Judi's grandparents", color:"#3f7f8f", era:"1890s – 1920",
+    segs:[[VIL,CHT],[CHT,NYC],[UKR,NYC]],
+    title:"Judi's grandparents: the mystery, solved",
+    body:"Judi is Yaël's grandma, and for years her father's story began with a riddle: Maurice Weinstein was born in <b>Chattanooga, Tennessee, in 1920</b> — and nobody living knew how a Jewish family came to be there. Then the old records answered. His parents were <b>Samuel Weinstein and Tillie Frumin</b>, from <b>Grodno and Vilna</b> — the heartland of the <b>Pale of Settlement</b> itself — who came with the great wave and settled a thousand miles inland, in Tennessee, where helpers steered newcomers toward work far from the crowded coast. So this stream's line starts in the Pale itself. Maurice served three years in the Second World War, came north afterward, and in 1949, in Brooklyn, married <b>Celia Cohen</b>, Brooklyn-born. Celia's mother, <b>Sarah</b> — the grandmother whose Yiddish filled Judi's childhood in Queens — was born <b>Sarah Bloomenthal</b>, and her own road, believed to run through Ellis Island from the Pale, is the one soft line left on this side of the family. Tennessee to Brooklyn to Queens: arrival is never the end of movement."},
    {id:"henry", label:"Henry", color:"#1f5c8a", era:"1938", refugee:true, out:true,
     segs:[[VIE,LON]],
     title:"Henry: Vienna → London, age 14, alone",
@@ -3547,7 +3548,7 @@ legend2.appendChild(fit);
    {id:"yael", label:"Yaël", color:"#b14a30", era:"2017", star:true,
     segs:[[NYC,SOC]],
     title:"Born in Manhattan — where the streams meet",
-    body:"Every stream on this map — Czernowitz, Romania, a Tennessee mystery, Vienna, Abadan, Isfahan, London — meets at one point: <b>a girl born in Manhattan in 2017.</b> Then she made her own small internal migration, Brooklyn to Southern California, the way Americans always have (<a class='xref' data-go='story:1:The trains'>the African American story tells the greatest of these internal migrations</a>). One family, many sources, one river. When Yaël reads this atlas, she isn't reading about other people."}
+    body:"Every stream on this map — Soroca, Galicia, Romania, Vilna, Vienna, Abadan, Isfahan, London — meets at one point: <b>a girl born in Manhattan in 2017.</b> Then she made her own small internal migration, Brooklyn to Southern California, the way Americans always have (<a class='xref' data-go='story:1:The trains'>the African American story tells the greatest of these internal migrations</a>). One family, many sources, one river. When Yaël reads this atlas, she isn't reading about other people."}
   ];
 
   const arcsG = fsvg.append("g");
@@ -3577,7 +3578,7 @@ legend2.appendChild(fit);
   const chips = document.getElementById("famchips");
   const DEFAULT_CARD = {
     era:" ", title:"One family, seven streams",
-    body:"Tap a name above the map. Every stream in this family is one you've met in this atlas — <a class='xref' data-go='mark:1900'>the Ellis Island wave</a>, a Tennessee mystery, <a class='xref' data-go='mark:1939'>the doors that closed in 1938</a>, <a class='xref' data-go='mark:1981'>the Mizrahi journeys</a>, the held ground of 1998. They all meet at one point: a girl born in Manhattan."
+    body:"Tap a name above the map. Every stream in this family is one you've met in this atlas — <a class='xref' data-go='mark:1900'>the Ellis Island wave</a>, the Pale itself by way of Tennessee, <a class='xref' data-go='mark:1939'>the doors that closed in 1938</a>, <a class='xref' data-go='mark:1981'>the Mizrahi journeys</a>, the held ground of 1998. They all meet at one point: a girl born in Manhattan."
   };
   function showAll(){
     FAM.forEach(g=>{
